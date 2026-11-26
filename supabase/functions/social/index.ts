@@ -5,6 +5,7 @@ import { createClient } from "jsr:@supabase/supabase-js@2";
 
 const API = "https://zernio.com/api/v1";
 const AUTO = ["facebook", "instagram", "tiktok", "twitter", "snapchat"];
+const MANUAL_OK = ["snapchat", "tiktok"]; // لو مش مربوطين في Zernio: مشاركة يدوية بنقرة من الموبايل (مجانًا)
 const CORS = { "Access-Control-Allow-Origin": "*", "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type", "Access-Control-Allow-Methods": "POST, OPTIONS" };
 const json = (s: number, b: unknown) => new Response(JSON.stringify(b), { status: s, headers: { ...CORS, "Content-Type": "application/json" } });
 const NAMES: Record<string, string> = { facebook: "فيسبوك", instagram: "إنستجرام", tiktok: "تيك توك", twitter: "X", snapchat: "سناب شات", whatsapp: "واتساب" };
@@ -48,7 +49,7 @@ async function publish(db: Db, key: string, id: string) {
   const platforms: any[] = [], skipped: Record<string, any> = {};
   for (const n of auto) {
     const a = accs.find((x) => x.platform === n && x.active);
-    if (!a) { skipped[n] = { status: n === "snapchat" ? "manual" : "failed", error: n === "snapchat" ? "" : `حساب ${NAMES[n]} مش مربوط في Zernio` }; continue; }
+    if (!a) { const man = MANUAL_OK.includes(n); skipped[n] = { status: man ? "manual" : "failed", error: man ? "" : `حساب ${NAMES[n]} مش مربوط في Zernio` }; continue; }
     const t: any = { platform: n, accountId: a.id };
     if (n === "facebook" && p.kind !== "post") t.platformSpecificData = { contentType: p.kind };
     if (n === "instagram") t.platformSpecificData = p.kind === "story" ? { contentType: "story" } : hasVideo ? { shareToFeed: true } : {};
@@ -58,7 +59,7 @@ async function publish(db: Db, key: string, id: string) {
     if (n === "twitter" && [...String(p.caption)].length > 280) t.customContent = [...String(p.caption)].slice(0, 279).join("") + "…";
     platforms.push(t);
   }
-  const manual = (p.nets as string[]).includes("whatsapp") || skipped.snapchat;
+  const manual = (p.nets as string[]).includes("whatsapp") || Object.values(skipped).some((r: any) => r.status === "manual");
   if (!platforms.length) {
     const later = !!p.when_at && new Date(p.when_at) > new Date();
     const st = manual ? (later ? "scheduled" : "published") : "failed";
@@ -101,18 +102,18 @@ async function sync(db: Db, key: string | null) {
     }
   }
   // مهام تذكير للنشر اليدوي (جروبات واتساب / سناب شات) لما ييجي ميعاده
-  const { data: due } = await db.from("social_posts").select("id,caption,nets,wa_groups,results,created_by,when_at,kind")
+  const { data: due } = await db.from("social_posts").select("id,caption,nets,wa_groups,results,created_by,when_at,kind,zid")
     .eq("task_done", false).not("status", "in", "(draft,cancelled)").or(`when_at.is.null,when_at.lte.${now}`).limit(50);
   for (const p of due || []) {
     const wa = (p.nets || []).includes("whatsapp") ? (p.wa_groups || []).length : 0;
-    const snap = (p.results || {}).snapchat?.status === "manual";
-    if (wa || snap) {
-      const what = [wa ? `${wa} جروب واتساب` : "", snap ? "سناب شات" : ""].filter(Boolean).join(" و");
+    const man = Object.entries(p.results || {}).filter(([, r]: any) => r?.status === "manual").map(([k]) => NAMES[k] || k);
+    if (wa || man.length) {
+      const what = [wa ? `${wa} جروب واتساب` : "", ...man].filter(Boolean).join(" و");
       const k = p.kind === "story" ? "الستوري" : p.kind === "reel" ? "الريلز" : "البوست";
       await db.from("tasks").insert({ title: `انشر ${k} على ${what}: ${String(p.caption || "").slice(0, 60)}`.slice(0, 200),
         due: new Date(Date.now() + 2 * 3600e3).toISOString().slice(0, 10), assigned_to: p.created_by, assignees: p.created_by ? [p.created_by] : [] });
     }
-    await db.from("social_posts").update({ task_done: true, ...(p.when_at && !(p.nets || []).some((x: string) => AUTO.includes(x)) ? { status: "published" } : {}) }).eq("id", p.id);
+    await db.from("social_posts").update({ task_done: true, ...(p.when_at && !p.zid ? { status: "published" } : {}) }).eq("id", p.id);
   }
   return n;
 }
@@ -161,7 +162,7 @@ Deno.serve(async (req) => {
     if (!own) return json(404, { error: "البوست مش موجود" });
     if (!key) {
       const { data: p } = await db.from("social_posts").select("nets").eq("id", id).single();
-      if ((p?.nets || []).some((n: string) => AUTO.includes(n) && n !== "snapchat")) return json(400, { error: "اربط حسابات السوشيال الأول (مفتاح Zernio من صفحة السوشيال)" });
+      if ((p?.nets || []).some((n: string) => AUTO.includes(n) && !MANUAL_OK.includes(n))) return json(400, { error: "اربط حسابات السوشيال الأول (مفتاح Zernio من صفحة السوشيال)" });
     }
     const r = await publish(db, key || "", id);
     return "error" in r ? json(400, r) : json(200, r);
