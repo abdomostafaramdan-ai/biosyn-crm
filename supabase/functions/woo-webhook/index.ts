@@ -3,6 +3,7 @@
 //   - biosyn_event = "subscription"  ← حالة الاشتراك (شغال / موقوف / ملغي / منتهي) وتاريخ انتهائه
 //   - biosyn_event = "optout"        ← العميل ألغى الاشتراك في إيميلات المنصة
 //   - biosyn_event = "lead"          ← طلب تواصل أو تقديم محاضر من المنصة (بدون حد الطلبات العام)
+//   - biosyn_event = "expense"       ← تكلفة تشغيل من المنصة (حصة المحاضرين الفعلية أو التقديرية)
 import { createClient } from "jsr:@supabase/supabase-js@2";
 
 const ok = (b: unknown, s = 200) => new Response(JSON.stringify(b), { status: s, headers: { "Content-Type": "application/json" } });
@@ -116,6 +117,25 @@ Deno.serve(async (req) => {
     const title = (type === "instructor" ? "راجع تقديم المحاضر " : "رد على ") + name + (course ? ` (${course.slice(0, 60)})` : "");
     await db.from("tasks").insert({ title: title.slice(0, 200), due: today, contact_id: id });
     return ok({ ok: true, contact: id });
+  }
+
+  // ---------- تكلفة تشغيل من المنصة (حصة المحاضرين الفعلية أو التقديرية) ----------
+  if (ev === "expense") {
+    const id = clip(o.id, 80);
+    if (!/^pe-[A-Za-z0-9-]+$/.test(id)) return ok({ error: "bad id" }, 400);
+    const amt = Math.round((Number(o.amt) || 0) * 100) / 100;
+    if (o.delete || !(amt > 0)) {
+      const { error } = await db.from("txns").delete().eq("id", id);
+      if (error) return ok({ error: "txn: " + error.message }, 500);
+      return ok({ ok: true, removed: id });
+    }
+    const date = /^\d{4}-\d{2}-\d{2}$/.test(clip(o.date, 10)) ? clip(o.date, 10) : today;
+    const status = clip(o.status, 10) === "paid" ? "paid" : "pending";
+    const data = { kind: "out", amt, date, cat: clip(o.cat, 60) || "رواتب ومحاضرين", method: clip(o.method, 40) || "تحويل بنكي",
+      item: clip(o.item, 200), qty: 1, status, ref: clip(o.ref, 60), note: clip(o.note, 160) || "منصة Biosyn · تكلفة تشغيل", src: "platform" };
+    const { error } = await db.from("txns").upsert({ id, data });
+    if (error) return ok({ error: "txn: " + error.message }, 500);
+    return ok({ ok: true, txn: id });
   }
 
   // ---------- طلب دفع ----------
