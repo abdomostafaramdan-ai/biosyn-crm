@@ -369,6 +369,9 @@ table.pv td.tt,table.pv tfoot td{font-weight:700;background:var(--sf2)}
 @media(max-width:1023px){#t8{display:none}}
 @media(min-width:1024px){.ph2,.rpp{padding-inline:14px}}
 .pcs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:8px}.pcs div{border:1px solid var(--bd);border-radius:10px;padding:8px 12px;background:var(--sf2)}.pcs small{display:block;font-size:12px;color:var(--mu)}.pcs b{font-size:18px}.pcs em{display:block;font-style:normal;font-size:11.5px;color:var(--mu)}
+.dgb{color:var(--dg)!important;border-color:color-mix(in srgb,var(--dg) 45%,var(--bd))!important}
+.tag.bl,.sp.bl{background:rgba(192,57,43,.14);color:var(--dg);font-weight:600}.sp.bl::before{display:none}
+.note.blk{border:1px solid var(--dg);background:rgba(192,57,43,.12);color:var(--dg);margin:0 0 12px}
 </style></head><body>
 <header><h1><button class="gsb lgb" id="lng" onclick="setLang()"></button><button class="gsb qnb" id="qnew" type="button" onclick="quickNew()" title="إنشاء جديد (Alt+N)">+ جديد</button><button class="gsb thb" id="thm" type="button" onclick="thmSet(thmGet()==='dark'?'light':'dark')" aria-label="تبديل الوضع الفاتح والكحلي"></button><button class="gsb" id="gs" title="بحث شامل">🔍 بحث</button><span class="brand">Biosyn <span>CRM</span></span><span class="crumb"><small id="crb">Biosyn Eg</small><b id="ptl">الرئيسية</b></span> <span id="rb" class="tag" style="font-size:11px;vertical-align:middle"></span></h1>
 <div class="stats"><div class="st"><b id="s1">0</b><small>إجمالي جهات الاتصال</small></div><div class="st"><b id="s2">0</b><small>مشتركين</small></div><div class="st"><b id="s3">0</b><small>تجديد قريب</small></div></div></header>
@@ -394,6 +397,7 @@ Object.entries({"التشغيل": "Operations", "المالية والتسويق
 Object.entries({"الوضع الفاتح": "Light mode", "الوضع الكحلي": "Navy mode", "تبديل الوضع الفاتح والكحلي": "Switch light / navy", "المالية": "Finance", "العملاء والمتابعة": "Customers & follow-up", "مهام مفتوحة": "Open tasks", "عملاء محتملون": "Leads", "كل العملاء": "All customers", "مسار المبيعات": "Sales pipeline", "المشتركون": "Subscribers", "تجديدات قريبة": "Renewals due", "متوقفون": "Churned", "نظرة عامة": "Overview", "العمليات": "Transactions", "+ عملية جديدة": "+ New transaction", "تقرير للطباعة": "Printable report", "تجميع حسب": "Group by", "بدون تجميع": "No grouping", "تجميع حسب: ": "Group by: ", "الباقة / الاهتمام": "Plan / interest", "المصدر": "Source", "إجمالي المدفوع": "Total paid", "لا توجد مدفوعات": "No payments", "عملية · آخرها": "transactions · last", "اضغط للعرض": "Tap to view", "لا توجد مهام": "No tasks", "السجل": "History", "ملاحظة وحدث": "notes & events", "لا يوجد سجل": "No history", "البيانات الأساسية": "Details", "الاشتراك والمدفوعات": "Subscription & payments", "المهام والمحادثات": "Tasks & conversations", "السجل والملاحظات": "History & notes"}).forEach(([a,b])=>{if(EN[a]===undefined)EN[a]=b});
 Object.entries({"الأنشطة": "Activities", "التقارير": "Reports", "+ جديد": "+ New", "إنشاء جديد": "Create new", "إنشاء جديد (Alt+N)": "Create new (Alt+N)", "عميل جديد": "New customer", "مهمة": "Task", "عملية مالية": "Transaction", "تقسيط": "Installments", "تقويم": "Calendar", "مهامي": "My tasks", "كل الفريق": "Whole team", "+ مهمة": "+ Task", "تصدير للتقويم (.ics)": "Export to calendar (.ics)", "متأخرة": "Overdue", "اليوم": "Today", "خلال 7 أيام": "Next 7 days", "لاحقًا": "Later", "بدون موعد": "No date", "اشتراكات انتهت (30 يوم)": "Ended subscriptions (30 days)", "متابعة": "Follow-up", "انتهاء اشتراك": "Subscription ends", "انتهاء": "Ends", "متابعة عميل": "Customer follow-up", "الشهر السابق": "Previous month", "الشهر التالي": "Next month", "لا توجد أنشطة. أضف مهمة أو حدّد موعد متابعة لعميل.": "No activities. Add a task or set a customer follow-up date.", "السبت": "Sat", "الأحد": "Sun", "الإثنين": "Mon", "الثلاثاء": "Tue", "الأربعاء": "Wed", "الخميس": "Thu", "الجمعة": "Fri", "البيانات": "Data", "الصفوف": "Rows", "الأعمدة": "Columns", "المقياس": "Measure", "السنة": "Year", "كل السنوات": "All years", "بدون": "None", "العملاء": "Customers", "العمليات المالية": "Transactions", "عدد العمليات": "Count", "المبلغ (الدخل موجب والمصروف سالب)": "Amount (income +, expense −)", "تصدير CSV": "Export CSV", "التوزيع": "Distribution", "الإجمالي": "Total", "سجل": "records", "لا توجد بيانات": "No data", "شهر انتهاء الاشتراك": "Subscription end month", "سبب الخسارة": "Loss reason", "الموافقة على الرسائل": "Messaging consent", "موافق": "Consented", "غير موافق": "Not consented", "الشهر": "Month", "البند": "Category", "طريقة الدفع": "Payment method", "الباقة / الكورس": "Plan / course", "دخل / مصروف": "Income / expense", "الحالة": "Status", "العملاء حسب المرحلة والنوع": "Customers by stage and type", "العملاء حسب المصدر والمرحلة": "Customers by source and stage", "أسباب خسارة العملاء": "Why customers churned", "الإيراد شهريًا حسب البند": "Monthly revenue by category", "الإيراد حسب طريقة الدفع": "Revenue by payment method", "الأكثر مبيعًا": "Best sellers"}).forEach(([a,b])=>{if(EN[a]===undefined)EN[a]=b});
 Object.entries({"تكاليف التشغيل من المنصة": "Platform operating costs", "حصة المحاضرين الفعلية": "Instructor share (actual)", "تقديري للشهر الجاري": "Estimate, current month", "يتحدّث يوميًا حتى تقفيل الشهر": "Updated daily until the month closes", "مدفوعة": "paid", "مستحقة": "due", "من الدخل": "of income", "هذه التكلفة تأتي من المنصة تلقائيًا وتتحدّث منها، فأي تعديل هنا سيُستبدل عند المزامنة التالية.": "This cost comes from the platform and is updated from it; edits here are replaced at the next sync."}).forEach(([a,b])=>{if(EN[a]===undefined)EN[a]=b});
+Object.entries({"حظر": "Block", "رفع الحظر": "Unblock", "حذف": "Delete", "محظور": "Blocked", "المحظورون": "Blocked", "حظر المحدد": "Block selected", "هذا العميل محظور": "This customer is blocked", "منذ": "since", "لا تصله رسائل البريد أو واتساب من الحملات والرسائل التلقائية.": "They receive no email or WhatsApp from campaigns or automations.", "حدد عميلاً غير محظور": "Select a customer who isn't blocked"}).forEach(([a,b])=>{if(EN[a]===undefined)EN[a]=b});
 const RUNX=/[؀-ۿ][؀-ۿ‏ ,،:؟?!.\-\/()&;·%0-9]*[؀-ۿ؟?!:)]|[؀-ۿ]/g,ENK=Object.keys(EN).filter(k=>k.length>1).sort((a,b)=>b.length-a.length);
 const SEGC=new Map(),AL=/[؀-ۿ]/;
 function seg(m){
@@ -473,7 +477,7 @@ const heat=c=>{const s=score(c);return s>=60?"ساخن 🔥":s>=35?"دافئ":""
 function filt(){const q=$("q").value.trim().toLowerCase();
  const t=$("ft").value,d=$("fd").value;return C.filter(c=>(!q||[c.name,c.phone,c.email].join(" ").toLowerCase().includes(q))&&(!t||c.type===t)&&(d!=="due"||due(c))&&(d!=="late"||late(c))&&(d!=="hot"||score(c)>=60))}
 function card(c){const d=days(c.exp);
- return `<div class="card${BULK.on&&BULK.sel.has(c.id)?" sel":""}" data-id="${esc(c.id)}">${BULK.on?`<input type="checkbox" class="bk" tabindex="-1" ${BULK.sel.has(c.id)?"checked":""}> `:""}<b>${esc(c.name)}</b><small>${esc(lbl(TY,c.type))}${c.phone?" · "+esc(c.phone):""}</small>`+
+ return `<div class="card${BULK.on&&BULK.sel.has(c.id)?" sel":""}" data-id="${esc(c.id)}">${BULK.on?`<input type="checkbox" class="bk" tabindex="-1" ${BULK.sel.has(c.id)?"checked":""}> `:""}<b>${esc(c.name)}</b>${c.blocked?' <span class="tag bl">محظور</span>':""}<small>${esc(lbl(TY,c.type))}${c.phone?" · "+esc(c.phone):""}</small>`+
  (c.exp?`<br><span class="tag ${due(c)?"w":""}">${d<0?"انتهى الاشتراك":"ينتهي بعد "+d+" يوم"}</span>`:"")+(c.nxt?` <span class="tag ${late(c)?"w":""}">متابعة ${esc(c.nxt)}</span>`:"")+(heat(c)?` <span class="tag ${score(c)>=60?"w":""}">${heat(c)}</span>`:"")+`</div>`}
 const IN=["باقة اشتراك","كورس مسجل","كورس تفاعلي","فعالية / ورشة","رعاية وشراكات","أخرى"],OUT=["رواتب ومحاضرين","تسويق وإعلانات","استضافة وأدوات","رسوم بوابة الدفع","إيجار ومكتب","ضرائب ورسوم","أخرى"],SALE=IN.slice(0,4);
 const MET=["فودافون كاش","إنستاباي","بطاقة / بوابة دفع","تحويل بنكي","كاش"],STS=[["paid","مدفوع"],["pending","معلّق"],["refund","مسترد"]];
@@ -1265,9 +1269,9 @@ const lval=(c,k)=>k==="score"?score(c):k==="last"?lastAct(c):k==="stage"?ST.find
 function pipeStrip(f){const tot=f.length||1;
  return `<div class="pipe">${ST.map(([k,n])=>{const x=f.filter(c=>c.stage===k).length;return `<button data-s="${k}" data-pf="${k}" class="${SF===k?"on":""}"><b>${x}</b><small>${n} · ${Math.round(x/tot*100)}%</small></button>`}).join("")}</div>`}
 function lrow(c){const d=days(c.exp),s=score(c);
- return `<tr class="r${BULK.on&&BULK.sel.has(c.id)?" sel":""}" data-id="${esc(c.id)}">${BULK.on?`<td><input type="checkbox" class="bk" tabindex="-1" ${BULK.sel.has(c.id)?"checked":""}></td>`:""}<td><b>${esc(c.name||"—")}</b>${c.email?`<br><small>${esc(c.email)}</small>`:""}</td><td>${esc(lbl(TY,c.type))}</td><td><span class="sp" data-s="${esc(c.stage)}">${esc(lbl(ST,c.stage))}</span></td><td dir="ltr" style="text-align:end">${esc(c.phone||"")}</td><td title="${esc(c.course||"")}">${esc(c.course||"")}</td><td>${c.exp?`${esc(c.exp)}${d!=null?`<br><small class="${due(c)?"neg":""}">${d<0?"انتهى":"بعد "+d+" يوم"}</small>`:""}`:""}</td><td class="${late(c)?"neg":""}">${esc(c.nxt||"")}</td><td>${esc(lastAct(c))}</td><td>${s?`<span class="sc ${s>=60?"h":s>=35?"w":""}">${s}</span>`:""}</td></tr>`}
+ return `<tr class="r${BULK.on&&BULK.sel.has(c.id)?" sel":""}" data-id="${esc(c.id)}">${BULK.on?`<td><input type="checkbox" class="bk" tabindex="-1" ${BULK.sel.has(c.id)?"checked":""}></td>`:""}<td><b>${esc(c.name||"—")}</b>${c.blocked?' <span class="tag bl">محظور</span>':""}${c.email?`<br><small>${esc(c.email)}</small>`:""}</td><td>${esc(lbl(TY,c.type))}</td><td><span class="sp" data-s="${esc(c.stage)}">${esc(lbl(ST,c.stage))}</span></td><td dir="ltr" style="text-align:end">${esc(c.phone||"")}</td><td title="${esc(c.course||"")}">${esc(c.course||"")}</td><td>${c.exp?`${esc(c.exp)}${d!=null?`<br><small class="${due(c)?"neg":""}">${d<0?"انتهى":"بعد "+d+" يوم"}</small>`:""}`:""}</td><td class="${late(c)?"neg":""}">${esc(c.nxt||"")}</td><td>${esc(lastAct(c))}</td><td>${s?`<span class="sc ${s>=60?"h":s>=35?"w":""}">${s}</span>`:""}</td></tr>`}
 function listView(f){
- const l=SF?f.filter(c=>c.stage===SF):f.slice();
+ const l=SF==="blocked"?f.filter(c=>c.blocked):SF?f.filter(c=>c.stage===SF):f.slice();
  if(LS.k)l.sort((a,b)=>{const x=lval(a,LS.k),y=lval(b,LS.k);return (typeof x==="number"?x-y:String(x).localeCompare(String(y),"ar"))*LS.d});
  const N=LG?1e9:50,pages=Math.max(1,Math.ceil(l.length/N));if(LS.p>=pages)LS.p=pages-1;const pl=l.slice(LS.p*N,LS.p*N+N);
  let body=pl.map(lrow).join("");
@@ -1303,7 +1307,7 @@ function fuRow(c){const d=days(c.exp);return `<div class="fr" data-id="${esc(c.i
 function pathHtml(s){const i=ST.findIndex(x=>x[0]===s);return `<div class="path" id="rpath">${ST.map(([k,n],j)=>`<button type="button" data-ps="${k}" class="${j===i?"on":j<i&&s!=="lost"?"done":""}">${n}</button>`).join("")}</div>`}
 function recHead(k,isNew){if(isNew)return `<h2 style="margin:0 0 10px;font-size:19px">إدخال عميل جديد</h2>`;
  const ini=String(k.name||"").trim().split(/\s+/).filter(Boolean).slice(0,2).map(w=>w[0]).join("")||"؟",d=days(k.exp),s=score(k);
- return `<div class="rh"><span class="av">${esc(ini)}</span><div><h2>${esc(k.name||"—")}</h2><div class="rm"><span class="sp" data-s="${esc(k.stage)}">${esc(lbl(ST,k.stage))}</span><span class="sp">${esc(lbl(TY,k.type))}</span>${k.src?`<span class="sp">${esc(k.src)}</span>`:""}${k.exp?`<span class="sp">${d!=null&&d<0?"انتهى الاشتراك":"ينتهي "+esc(k.exp)}</span>`:""}${s?`<span class="sp">الاهتمام ${s}</span>`:""}</div></div></div>`+pathHtml(k.stage)}
+ return `<div class="rh"><span class="av">${esc(ini)}</span><div><h2>${esc(k.name||"—")}</h2><div class="rm">${k.blocked?'<span class="sp bl">محظور</span>':""}<span class="sp" data-s="${esc(k.stage)}">${esc(lbl(ST,k.stage))}</span><span class="sp">${esc(lbl(TY,k.type))}</span>${k.src?`<span class="sp">${esc(k.src)}</span>`:""}${k.exp?`<span class="sp">${d!=null&&d<0?"انتهى الاشتراك":"ينتهي "+esc(k.exp)}</span>`:""}${s?`<span class="sp">الاهتمام ${s}</span>`:""}</div></div></div>`+pathHtml(k.stage)}
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-ps]");if(!b)return;const s=$("f_stage");if(!s)return;s.value=b.dataset.ps;s.dispatchEvent(new Event("change",{bubbles:true}));const p=$("rpath");if(p)p.outerHTML=pathHtml(b.dataset.ps)});
 document.addEventListener("change",e=>{if(e.target&&e.target.id==="f_stage"){const p=$("rpath");if(p)p.outerHTML=pathHtml(e.target.value)}});
 // الإعدادات: فهرس جانبي + بحث
@@ -1320,6 +1324,15 @@ function settingsNav(v){
 
 /* ===== v2: سجل العميل بتبويبات، الثيم، القائمة الفرعية، مربعات الرئيسية، التجميع ===== */
 let RT="info";
+function blockedCopy(c,on,why){const td=new Date().toISOString().slice(0,10),u={...c,log:(c.log||[]).slice()};
+ if(on){u.blocked=true;u.blockedAt=td;u.blockedWhy=String(why||"").trim().slice(0,200);u.okM=false;u.okW=false;u.unsub=true;u.log.push({t:td,x:"تم حظر العميل"+(u.blockedWhy?": "+u.blockedWhy:"")})}
+ else{delete u.blocked;delete u.blockedAt;delete u.blockedWhy;u.log.push({t:td,x:"تم رفع الحظر عن العميل (فعّل الموافقة على الرسائل يدويًا إن أردت مراسلته)"})}
+ return u}
+function bindBlock(k){
+ if($("b_blk"))$("b_blk").onclick=()=>{if(k.blocked){if(!confirm("رفع الحظر عن "+(k.name||"العميل")+"؟"))return;save(blockedCopy(k,false));close();return}
+  const why=prompt("سبب الحظر (اختياري). العميل المحظور لا تصله أي رسائل من الحملات أو الرسائل التلقائية.");if(why===null)return;save(blockedCopy(k,true,why));close()};
+ if($("b_del2"))$("b_del2").onclick=()=>{const b=$("b_del");if(b)b.click()};
+}
 function recSmart(k){
  const tx=P.fin?T.filter(t=>t.con===k.id&&isI(t)&&st(t)!=="refund"):[],paid=sum(tx.filter(t=>st(t)==="paid")),lastP=tx.map(t=>t.date).sort().pop()||"";
  const tk=TK.ok?TK.rows.filter(t=>!t.done&&t.contact_id===k.id).length:0,lg=(k.log||[]).length;
@@ -1340,7 +1353,7 @@ function bindRec(){
 function thmGet(){try{return localStorage.getItem("bthm")||"dark"}catch(e){return "dark"}}
 function thmSet(t){document.documentElement.dataset.theme=t;try{localStorage.setItem("bthm",t)}catch(e){}const m=document.querySelector('meta[name="theme-color"]');if(m)m.content=t==="dark"?"#010232":"#f5f6fb";if(typeof render==="function"&&$("view"))render()}
 // القائمة الفرعية لكل قسم
-const SUBN={1:[["c:all","كل العملاء"],["c:board","مسار المبيعات"],["c:lead","عملاء محتملون"],["c:member","المشتركون"],["c:renew","تجديدات قريبة"],["c:lost","متوقفون"]],
+const SUBN={1:[["c:all","كل العملاء"],["c:board","مسار المبيعات"],["c:lead","عملاء محتملون"],["c:member","المشتركون"],["c:renew","تجديدات قريبة"],["c:lost","متوقفون"],["c:blocked","المحظورون"]],
  3:[["a:top","نظرة عامة"],["a:ops","العمليات"],["a:new","+ عملية جديدة"],["a:rep","تقرير للطباعة"]]};
 function subGo(a){
  const [m,x]=a.split(":");
@@ -1458,7 +1471,7 @@ const VW={get(){try{return JSON.parse(localStorage.getItem("bviews")||"[]")}catc
 function bulkBar(f){
  const views=VW.get(),n=BULK.sel.size;
  return `<div class="bkb">${vtHtml()}<select id="vw_s"><option value="">طرق العرض المحفوظة</option>${views.map((x,i)=>`<option value="${i}">${esc(x.n)}</option>`).join("")}</select><button id="vw_sv">حفظ العرض الحالي</button>${views.length?`<button id="vw_dl">حذف العرض</button>`:""}<button id="bk_t" class="${BULK.on?"pri":""}">${BULK.on?"إنهاء التحديد":"تحديد عدة عملاء"}</button>
- ${BULK.on?`<span class="tag">${n} محدد</span><button id="bk_all">تحديد الكل (${f.length})</button><select id="bk_st"><option value="">نقل إلى مرحلة…</option>${ST.map(([k,m])=>`<option value="${k}">${m}</option>`).join("")}</select><button id="bk_fu">تحديد موعد متابعة</button><button id="bk_ex">تصدير المحدد</button>${P.cdel?`<button id="bk_dl" style="color:var(--dg)">حذف المحدد</button>`:""}`:""}</div>`}
+ ${BULK.on?`<span class="tag">${n} محدد</span><button id="bk_all">تحديد الكل (${f.length})</button><select id="bk_st"><option value="">نقل إلى مرحلة…</option>${ST.map(([k,m])=>`<option value="${k}">${m}</option>`).join("")}</select><button id="bk_fu">تحديد موعد متابعة</button><button id="bk_ex">تصدير المحدد</button>${P.cw?`<button id="bk_bl">حظر المحدد</button>`:""}${P.cdel?`<button id="bk_dl" style="color:var(--dg)">حذف المحدد</button>`:""}`:""}</div>`}
 function bindBulk(v,f){
  const sel=()=>C.filter(c=>BULK.sel.has(c.id));
  $("vw_sv").onclick=()=>{const n=prompt("اسم العرض");if(!n||!n.trim())return;const a=VW.get().filter(x=>x.n!==n.trim());a.push({n:n.trim(),q:$("q").value,t:$("ft").value,d:$("fd").value});VW.set(a);render()};
@@ -1478,6 +1491,8 @@ function bindBulk(v,f){
  if($("bk_dl"))$("bk_dl").onclick=async()=>{const l=sel();if(!l.length)return alert("حدد عميلاً واحداً على الأقل");
   if(!confirm("سيتم حذف "+l.length+" عميل (يمكن استعادتهم من سجل المحذوفات). هل أنت متأكد؟"))return;
   for(const c of l)await del(c.id);BULK.sel.clear();BULK.on=false;render()};
+ if($("bk_bl"))$("bk_bl").onclick=()=>{const l=sel().filter(c=>!c.blocked);if(!l.length)return alert("حدد عميلاً غير محظور");
+  const why=prompt("سبب الحظر (اختياري) لـ "+l.length+" عميل");if(why===null)return;l.forEach(c=>save(blockedCopy(c,true,why)));BULK.sel.clear();BULK.on=false;render()};
 }
 const opts=(a,v)=>a.map(x=>{const k=Array.isArray(x)?x[0]:x,n=Array.isArray(x)?x[1]:x;return `<option value="${esc(k)}" ${k===v?"selected":""}>${esc(n)}</option>`}).join("");
 const PM={"الباقة الشهرية":1,"الباقة ربع السنوية":3,"الباقة نصف السنوية":6,"الباقة السنوية":12,"باقة شهرية":1,"باقة ربع سنوية":3,"باقة نصف سنوية":6,"باقة سنوية":12,"اشتراك شهري":1,"اشتراك ربع سنوي":3,"اشتراك نصف سنوي":6,"اشتراك سنوي":12},mons=it=>PM[it]||0;
@@ -1493,7 +1508,7 @@ function timeline(k){
 function open(c){
  const isNew=!c;cur=c?{...c}:{id:"c"+Date.now().toString(36)+Math.random().toString(36).slice(2,6),stage:"lead",type:"student",src:SR[0],log:[]};
  const k=cur,w=wa(k.wa||k.phone);
- $("md").innerHTML=`<div class="rbar"><button class="pri" id="b_save">حفظ</button>${w?`<a class="wa" href="${w}" target="_blank" rel="noopener"><button type="button">واتساب</button></a>`:""}<span style="flex:1"></span><button id="b_x">إغلاق</button></div>${recHead(k,isNew)}${isNew?"":recSmart(k)}
+ $("md").innerHTML=`<div class="rbar"><button class="pri" id="b_save">حفظ</button>${w?`<a class="wa" href="${w}" target="_blank" rel="noopener"><button type="button">واتساب</button></a>`:""}<span style="flex:1"></span>${!isNew&&P.cw?`<button type="button" id="b_blk">${k.blocked?"رفع الحظر":"حظر"}</button>`:""}${!isNew&&P.cdel?`<button type="button" id="b_del2" class="dgb">حذف</button>`:""}<button id="b_x">إغلاق</button></div>${k.blocked?`<div class="note blk">هذا العميل محظور${k.blockedAt?" منذ "+esc(k.blockedAt):""}${k.blockedWhy?": "+esc(k.blockedWhy):""}. لا تصله رسائل البريد أو واتساب من الحملات والرسائل التلقائية.</div>`:""}${recHead(k,isNew)}${isNew?"":recSmart(k)}
 <div class="rtw${isNew?" all":""}"><div class="rt on" data-rt="info">
  <label>الاسم</label><input id="f_name" value="${esc(k.name)}">
  <div class="g2"><div><label>الجوال</label><input id="f_phone" inputmode="tel" value="${esc(k.phone)}"></div><div><label>البريد الإلكتروني</label><input id="f_email" type="email" value="${esc(k.email)}"></div><div><label>رقم واتساب</label><input id="f_wa" inputmode="tel" placeholder="فارغ = نفس الجوال" value="${esc(k.wa)}"></div>
@@ -1523,7 +1538,7 @@ function open(c){
 <div class="rt" data-rt="log">
  <label>ملاحظة جديدة</label><textarea id="f_note" rows="2"></textarea>
  ${isNew?"":timeline(k)}
-</div></div>`;bindRec();
+</div></div>`;bindRec();bindBlock(k);
 
  $("md").querySelectorAll("[data-oc]").forEach(e=>e.onclick=()=>{close();goTab(6);openConv(e.dataset.oc)});
  bindTasks($("md"));if($("b_tk"))$("b_tk").onclick=()=>taskDialog(k.id);if($("b_mg"))$("b_mg").onclick=()=>openMerge(k);
@@ -2068,9 +2083,9 @@ function usersCard(){
  return `<div class="card2"><h4>الفريق (${USERS.length})</h4>
  ${NEWPW?`<div class="ok" style="margin:6px 0 10px;font-size:14px">أُنشئ الحساب <b>${esc(NEWPW.email)}</b><br>كلمة المرور المؤقتة: <code id="npw" style="font-size:15px;user-select:all">${esc(NEWPW.password)}</code> <button id="npw_c" style="padding:3px 10px">نسخ</button><br><small>أرسلها إلى هذا الشخص بنفسك (لن تظهر مرة أخرى)، واطلب منه تغييرها عند أول دخول.</small><div class="row"><button id="npw_x">تمام</button></div></div>`:""}
  ${USERS.map(u=>{const me=u.id===ME.id,lock=me||u.is_owner,has=PL.filter(([k])=>effP(u,k)).map(x=>x[1]);
-  return `<div class="hb" style="border-bottom:1px solid var(--bd);padding-bottom:8px"><div class="hl"><span>${esc(u.name||u.email)}${u.is_owner?' <small class="tag">المالك</small>':""}${me?' <small class="tag">أنت</small>':""}${u.active?"":' <small class="tag w">موقوف</small>'}<br><small>${esc(u.email)}</small></span><span style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;justify-content:flex-end"><select data-ur="${esc(u.id)}" ${lock?"disabled":""} style="width:auto">${opt(u)}</select><label style="display:inline-flex;gap:4px;align-items:center;font-size:13px"><input type="checkbox" data-ua="${esc(u.id)}" ${u.active?"checked":""} ${lock?"disabled":""} style="width:auto">مفعّل</label></span></div>
+  return `<div class="hb" style="border-bottom:1px solid var(--bd);padding-bottom:8px"><div class="hl"><span>${esc(u.name||u.email)}${u.is_owner?' <small class="tag">المالك</small>':""}${me?' <small class="tag">أنت</small>':""}${u.active?"":' <small class="tag bl">محظور</small>'}<br><small>${esc(u.email)}</small></span><span style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;justify-content:flex-end"><select data-ur="${esc(u.id)}" ${lock?"disabled":""} style="width:auto">${opt(u)}</select></span></div>
   <small class="lg" style="display:block;margin-top:4px">${has.length?"يستطيع: "+esc(has.join("، ")):"قراءة العملاء فقط"}</small>
-  ${lock?(u.is_owner&&!me?'<small class="lg">حساب المالك محمي: لا يمكن لأحد تغيير دوره أو صلاحياته أو إيقافه.</small>':""):`<div class="row" style="margin-top:6px"><button data-po="${esc(u.id)}" style="padding:4px 10px;font-size:13px">${OPENP===u.id?"إخفاء الصلاحيات":"الصلاحيات"}</button><button data-rp="${esc(u.id)}" data-em="${esc(u.email)}" style="padding:4px 10px;font-size:13px">كلمة مرور جديدة</button></div>${OPENP===u.id?permEditor(u):""}`}</div>`}).join("")}
+  ${lock?(u.is_owner&&!me?'<small class="lg">حساب المالك محمي: لا يمكن لأحد تغيير دوره أو صلاحياته أو إيقافه.</small>':""):`<div class="row" style="margin-top:6px"><button data-po="${esc(u.id)}" style="padding:4px 10px;font-size:13px">${OPENP===u.id?"إخفاء الصلاحيات":"الصلاحيات"}</button><button data-rp="${esc(u.id)}" data-em="${esc(u.email)}" style="padding:4px 10px;font-size:13px">كلمة مرور جديدة</button><button data-ub="${esc(u.id)}" data-on="${u.active?1:0}" style="padding:4px 10px;font-size:13px">${u.active?"حظر":"رفع الحظر"}</button><button data-ud="${esc(u.id)}" class="dgb" style="padding:4px 10px;font-size:13px">حذف</button></div>${OPENP===u.id?permEditor(u):""}`}</div>`}).join("")}
  <h4 style="margin-top:14px">إضافة عضو إلى الفريق</h4>
  <div class="g2"><div><label class="cl">الاسم</label><input id="nu_n"></div><div><label class="cl">البريد الإلكتروني</label><input id="nu_e" type="email" inputmode="email"></div></div>
  <label class="cl">الدور</label><select id="nu_r">${ROLES.map(([k,n])=>`<option value="${k}" ${k==="moderator"?"selected":""}>${n}</option>`).join("")}</select>
@@ -2087,7 +2102,12 @@ function bindAcct(v){
  v.querySelectorAll("[data-ur]").forEach(s=>s.onchange=e=>{const u=USERS.find(x=>x.id===s.dataset.ur);
   if(u&&u.perms&&Object.keys(u.perms).length&&!confirm("تغيير الدور سيعيد صلاحيات هذا الشخص إلى صلاحيات الدور الجديد. هل تريد المتابعة؟")){e.target.value=u.role;return}
   up(s.dataset.ur,{role:e.target.value,perms:{}})});
- v.querySelectorAll("[data-ua]").forEach(c=>c.onchange=e=>up(c.dataset.ua,{active:e.target.checked}));
+ v.querySelectorAll("[data-ub]").forEach(b=>b.onclick=async()=>{const u=USERS.find(x=>x.id===b.dataset.ub);if(!u)return;const on=b.dataset.on==="1";
+  if(!confirm(on?`حظر ${u.name||u.email}؟ لن يستطيع تسجيل الدخول، وتتوقف صلاحياته فورًا.`:`رفع الحظر عن ${u.name||u.email}؟`))return;
+  b.disabled=true;const r=await teamCall({action:on?"block":"unblock",user_id:u.id});if(r.error)alert(r.error);loadUsers()});
+ v.querySelectorAll("[data-ud]").forEach(b=>b.onclick=async()=>{const u=USERS.find(x=>x.id===b.dataset.ud);if(!u)return;
+  const t=prompt(`حذف حساب ${u.name||u.email} نهائيًا. سجل تعديلاته وعملياته يبقى كما هو، لكن الحساب نفسه لا يمكن استرجاعه.\nاكتب كلمة «حذف» للتأكيد:`);if(t===null)return;if(t.trim()!=="حذف")return alert("لم يتم الحذف");
+  b.disabled=true;const r=await teamCall({action:"delete",user_id:u.id});if(r.error)alert(r.error);loadUsers()});
  v.querySelectorAll("[data-po]").forEach(b=>b.onclick=()=>{OPENP=OPENP===b.dataset.po?null:b.dataset.po;render()});
  v.querySelectorAll("[data-pk]").forEach(c=>c.onchange=e=>{const u=USERS.find(x=>x.id===c.dataset.pu);if(!u)return;
   const k=c.dataset.pk,np={...(u.perms||{})};if(e.target.checked===roleHas(u.role,k))delete np[k];else np[k]=e.target.checked;up(u.id,{perms:np})});

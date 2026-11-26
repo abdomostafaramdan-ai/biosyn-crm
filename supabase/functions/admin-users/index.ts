@@ -1,4 +1,4 @@
-// Biosyn CRM: إضافة أعضاء الفريق وإعادة تعيين كلمات المرور (لأي حد عنده صلاحية "إدارة الفريق")
+// Biosyn CRM: إضافة أعضاء الفريق وإعادة تعيين كلمات المرور وحظرهم وحذفهم (لأي حد عنده صلاحية "إدارة الفريق")
 import { createClient } from "jsr:@supabase/supabase-js@2";
 
 const CORS = {
@@ -71,6 +71,28 @@ Deno.serve(async (req) => {
     const { error } = await admin.auth.admin.updateUserById(id, { password });
     if (error) return json(400, { error: "تعذر تغيير كلمة المرور" });
     return json(200, { id, password });
+  }
+
+  // حظر / رفع الحظر / حذف عضو في الفريق. المالك ونفسك محميّان، وحسابات المديرين لا يلمسها إلا مدير
+  if (body.action === "block" || body.action === "unblock" || body.action === "delete") {
+    const id = String(body.user_id || "");
+    if (!id || id === who.user.id) return json(403, { error: "لا يمكنك تنفيذ هذا على حسابك أنت" });
+    const { data: target } = await admin.from("profiles").select("is_owner,role,email").eq("id", id).maybeSingle();
+    if (!target) return json(404, { error: "المستخدم غير موجود" });
+    if (target.is_owner) return json(403, { error: "حساب المالك محمي" });
+    if (MANAGERS.includes(target.role) && me.role !== "admin") return json(403, { error: "حسابات المديرين لا يغيّرها إلا مدير" });
+    if (body.action === "delete") {
+      const { error } = await admin.auth.admin.deleteUser(id);
+      if (error) return json(400, { error: "تعذر حذف الحساب" });
+      return json(200, { id, deleted: true });
+    }
+    const block = body.action === "block";
+    // ban_duration يمنع تسجيل الدخول وتجديد الجلسة، و active=false يقفل كل الصلاحيات فورًا
+    const { error } = await admin.auth.admin.updateUserById(id, { ban_duration: block ? "876000h" : "none" });
+    if (error) return json(400, { error: "تعذر تحديث الحساب" });
+    const { error: pe } = await admin.from("profiles").update({ active: !block }).eq("id", id);
+    if (pe) return json(500, { error: "تعذر تحديث الحساب" });
+    return json(200, { id, blocked: block });
   }
 
   return json(400, { error: "إجراء غير معروف" });
