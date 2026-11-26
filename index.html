@@ -479,9 +479,9 @@ body.aion .aib,body:has(.ov.on) .aib{display:none}
 .swg{border:1px solid var(--bd);border-radius:12px;padding:10px 12px;margin-top:8px;background:var(--sf2)}
 .swgh{display:flex;align-items:center;margin-bottom:6px}.swgh button{margin-inline-start:auto;min-height:32px;padding:3px 10px;font-size:12.5px}
 .swc{display:flex;align-items:center;gap:8px;padding:5px 0;font-size:14px}
-.stt{display:flex;gap:8px;align-items:flex-start;font-size:12.5px;line-height:1.6;margin-top:10px;color:var(--mu)}
+.stt{display:block;font-size:12.5px;line-height:1.6;margin-top:10px;color:var(--mu)}
 .sw2{margin-bottom:8px}
-.sls h4{margin:0}.sc .card2{text-align:start}.scm .cl{display:block;text-align:start}.scm .seg{display:flex;width:fit-content}.snt span{text-align:start;align-items:flex-start}.sls .pts{flex-wrap:wrap}.seg button{white-space:nowrap}@media(max-width:699px){.scm .seg{width:100%}}.swc input,.stt input{width:18px;height:18px;min-height:0!important;margin:2px 0 0;flex:none;accent-color:#25d366}.swc{justify-content:flex-start;text-align:start}
+.sls h4{margin:0}.sc .card2{text-align:start}.scm .cl{display:block;text-align:start}.scm .seg{display:flex;width:fit-content}.snt span{text-align:start;align-items:flex-start}.sls .pts{flex-wrap:wrap}.snt small.snw{color:var(--s-ren,#b36b00);font-weight:600}.seg button{white-space:nowrap}@media(max-width:699px){.scm .seg{width:100%}}.stt input{vertical-align:-3px;margin-inline-end:6px!important}.swc input,.stt input{width:18px;height:18px;min-height:0!important;margin:2px 0 0;flex:none;accent-color:#25d366}.swc{justify-content:flex-start;text-align:start}
 .spc{display:flex;gap:12px;padding:12px 0;border-top:1px solid var(--bd)}
 .spt{position:relative;flex:none;width:74px;height:74px;border-radius:12px;overflow:hidden;background:var(--sf2);display:grid;place-items:center}
 .spt img,.spt video{width:100%;height:100%;object-fit:cover}.spt em{position:absolute;bottom:4px;inset-inline-end:4px;font-style:normal;font-size:11px;background:rgba(1,2,50,.7);color:#fff;border-radius:6px;padding:0 5px}
@@ -1689,7 +1689,7 @@ function moreSheet(){
  $("mm_ai").onclick=()=>{close();AI.open=true;aiRender()};$("mm_th").onclick=()=>{close();thmSet(thmGet()==="dark"?"light":"dark")};
  $("mm_lg").onclick=()=>{close();setLang()};$("mm_out").onclick=()=>signOut();$("mm_x").onclick=close;$("ov").classList.add("on")}
 /* ===== السوشيال ميديا ===== */
-const SNET=[["facebook","فيسبوك","#1877f2"],["instagram","إنستجرام","#e1306c"],["tiktok","تيك توك","#111111"],["twitter","X","#3a3a3a"],["snapchat","سناب شات","#e6c800"],["whatsapp","جروبات واتساب","#25d366"]];
+const SNET=[["facebook","فيسبوك","#1877f2"],["instagram","إنستجرام","#e1306c"],["tiktok","تيك توك","#25c2d6"],["twitter","X","#8b93a7"],["snapchat","سناب شات","#e6c800"],["whatsapp","جروبات واتساب","#25d366"]];
 const SKIND=[["post","بوست"],["story","ستوري"],["reel","ريلز"]];
 const SSTAT={draft:["مسودة","mu"],scheduled:["مجدول","ren"],publishing:["جاري النشر","ren"],published:["اتنشر","ok"],partial:["اتنشر جزئيًا","ren"],failed:["فشل","dg"],cancelled:["ملغي","mu"],manual:["يدوي","ren"],pending:["في الانتظار","ren"]};
 const SOC={posts:[],groups:[],st:null,f:"up",loaded:false,busy:false,up:0,d:null};
@@ -1704,15 +1704,20 @@ async function socLoad(force){
 }
 const sAcc=k=>((SOC.st&&SOC.st.accounts)||[]).find(a=>a.platform===k&&a.active);
 // شروط كل منصة حسب نوع المحتوى والوسائط — ترجع سبب المنع أو ""
+// منصة مفيهاش النوع ده أصلًا (الاختيار يتقفل)
+const sHard=(k,kind)=>kind==="story"&&["tiktok","twitter"].includes(k)?"مفيش ستوري على "+snm(k):"";
+// شرط الوسائط (الاختيار مفتوح، والنشر يتمنع لحد ما يتحقق)
 function sRule(k,d){
+ if(k==="whatsapp")return "";
  const im=d.media.filter(m=>m.type==="image").length,vd=d.media.filter(m=>m.type==="video").length,n=d.media.length;
- if(d.kind==="story"){if(["tiktok","twitter"].includes(k))return "مفيش ستوري على "+snm(k);if(n!==1)return "الستوري صورة أو فيديو واحد"}
- if(d.kind==="reel"){if(vd!==1||n!==1)return "الريلز فيديو واحد بس"}
- if(k==="instagram"&&!n)return "إنستجرام لازم صورة أو فيديو";
- if(k==="tiktok"&&!n)return "تيك توك لازم فيديو أو صور";
- if(k==="tiktok"&&vd&&n>1)return "تيك توك: فيديو واحد أو صور بس";
- if(k==="snapchat"&&n!==1)return "سناب شات: صورة أو فيديو واحد";
- if(k==="twitter"&&(vd&&n>1||im>4))return "X: لحد 4 صور أو فيديو واحد";
+ if(sHard(k,d.kind))return sHard(k,d.kind);
+ if(d.kind==="story"){if(n!==1)return "محتاج صورة أو فيديو واحد"}
+ if(d.kind==="reel"){if(vd!==1||n!==1)return "محتاج فيديو واحد"}
+ if(k==="instagram"&&!n)return "محتاج صورة أو فيديو";
+ if(k==="tiktok"&&!n)return "محتاج فيديو أو صور";
+ if(k==="tiktok"&&vd&&n>1)return "فيديو واحد أو صور بس";
+ if(k==="snapchat"&&n!==1)return "محتاج صورة أو فيديو واحد";
+ if(k==="twitter"&&(vd&&n>1||im>4))return "لحد 4 صور أو فيديو واحد";
  if(vd>1)return "فيديو واحد في البوست";
  return "";
 }
@@ -1735,11 +1740,11 @@ function social(v){
   <label class="cl">الصور / الفيديو</label>
   <div class="smd">${d.media.map((m,i)=>`<div class="smi">${m.type==="video"?`<video src="${esc(m.url)}" muted playsinline preload="metadata"></video><em>فيديو</em>`:`<img src="${esc(m.url)}" alt="">`}<button type="button" data-rm="${i}" aria-label="شيل">×</button></div>`).join("")}
   <label class="sad">${SOC.up?`جاري الرفع (${SOC.up})…`:"+ أضف صور أو فيديو"}<input type="file" id="so_f" accept="image/jpeg,image/png,image/webp,video/mp4,video/quicktime" multiple hidden></label></div>
-  <small class="lg">الحد 50 ميجا للملف. الستوري والريلز بالطول (9:16).</small>
+  <small class="lg">${d.kind==="reel"?"الريلز: فيديو واحد بالطول (9:16). ":d.kind==="story"?"الستوري: صورة أو فيديو واحد بالطول (9:16). ":"إنستجرام وتيك توك وسناب محتاجين صورة أو فيديو. "}الحد 50 ميجا للملف.</small>
   <label class="cl">انشر على</label>
-  <div class="snets">${SNET.map(([k,l,c])=>{const why=k==="whatsapp"?(d.media.length>1?"":""):sRule(k,d);const on=d.nets.includes(k)&&!why;const note=why||(k==="whatsapp"?"مشاركة بنقرة لكل جروب":k!=="snapchat"&&st&&!sAcc(k)?"مش مربوط":k==="snapchat"&&!sAcc(k)?"مشاركة يدوية":"");return `<label class="snt ${on?"on":""} ${why?"off":""}" style="--c:${c}"><input type="checkbox" data-sn="${k}" ${on?"checked":""} ${why?"disabled":""}><i></i><span><b>${l}</b>${note?`<small>${esc(note)}</small>`:""}</span></label>`}).join("")}</div>
+  <div class="snets">${SNET.map(([k,l,c])=>{const why=sHard(k,d.kind),need=why?"":sRule(k,d);const on=d.nets.includes(k)&&!why;const note=why||(on&&need?"⚠ "+need:"")||(k==="whatsapp"?"مشاركة بنقرة لكل جروب":k!=="snapchat"&&st&&!sAcc(k)?"مش مربوط":k==="snapchat"&&!sAcc(k)?"مشاركة يدوية":"");return `<label class="snt ${on?"on":""} ${why?"off":""}" style="--c:${c}"><input type="checkbox" data-sn="${k}" ${on?"checked":""} ${why?"disabled":""}><i></i><span><b>${l}</b>${note?`<small class="${on&&need?"snw":""}">${esc(note)}</small>`:""}</span></label>`}).join("")}</div>
   ${d.nets.includes("whatsapp")?`<div class="swg"><div class="swgh"><b>الجروبات</b>${SOC.groups.length?`<button type="button" id="so_wa">${d.wa.length===SOC.groups.filter(g=>g.active).length?"شيل الكل":"اختار الكل"}</button>`:""}</div>${SOC.groups.filter(g=>g.active).map(g=>`<label class="swc"><input type="checkbox" data-wg="${g.id}" ${d.wa.includes(g.id)?"checked":""}> ${esc(g.name)}</label>`).join("")||'<div class="lg">مفيش جروبات لسه — اضغط "جروبات واتساب" فوق وضيفها.</div>'}</div>`:""}
-  ${d.nets.includes("tiktok")&&!sRule("tiktok",d)?`<label class="stt"><input type="checkbox" id="so_tt" ${d.tt?"checked":""}> بنشري على تيك توك أوافق على <a href="https://www.tiktok.com/legal/page/global/music-usage-confirmation/en" target="_blank" rel="noopener">تأكيد استخدام الموسيقى</a> و<a href="https://www.tiktok.com/legal/page/global/bc-policy/en" target="_blank" rel="noopener">سياسة المحتوى التجاري</a>، والمنشور هيظهر للجميع.</label>`:""}
+  ${d.nets.includes("tiktok")&&!sHard("tiktok",d.kind)?`<label class="stt"><input type="checkbox" id="so_tt" ${d.tt?"checked":""}> بنشري على تيك توك أوافق على <a href="https://www.tiktok.com/legal/page/global/music-usage-confirmation/en" target="_blank" rel="noopener">تأكيد استخدام الموسيقى</a> و<a href="https://www.tiktok.com/legal/page/global/bc-policy/en" target="_blank" rel="noopener">سياسة المحتوى التجاري</a>، والمنشور هيظهر للجميع.</label>`:""}
   <label class="cl">التوقيت</label>
   <div class="seg sw2"><button type="button" data-sl="0" class="${d.later?"":"on"}">انشر دلوقتي</button><button type="button" data-sl="1" class="${d.later?"on":""}">جدولة</button></div>
   ${d.later?`<input type="datetime-local" id="so_w" value="${esc(d.when)}" min="${sLocal(new Date(Date.now()+5*60e3))}">`:""}
@@ -1811,10 +1816,12 @@ async function sUpload(files){
 }
 async function sSave(pub){
  const d=SOC.d;const c=$("so_c");if(c)d.cap=c.value;const w=$("so_w");if(w)d.when=w.value;
- const nets=d.nets.filter(k=>k==="whatsapp"||!sRule(k,d));
+ const nets=d.nets.filter(k=>!sHard(k,d.kind));
  if(!d.cap.trim()&&!d.media.length){toast("اكتب نص أو ضيف صورة/فيديو");return}
  if(pub){
   if(!nets.length){toast("اختار منصة واحدة على الأقل");return}
+  const miss=nets.map(k=>[k,sRule(k,d)]).filter(x=>x[1]);
+  if(miss.length){toast(miss.map(([k,m])=>snm(k)+": "+m).join(" · ")+(d.media.length?"":" — ارفع الصورة أو الفيديو الأول"));return}
   if(nets.includes("whatsapp")&&!d.wa.length){toast("اختار جروبات الواتساب");return}
   if(nets.includes("tiktok")&&!d.tt){toast("وافق على شروط تيك توك الأول");return}
   const need=nets.filter(k=>!["whatsapp","snapchat"].includes(k)&&!sAcc(k));
