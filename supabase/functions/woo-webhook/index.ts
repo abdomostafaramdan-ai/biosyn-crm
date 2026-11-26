@@ -4,6 +4,8 @@
 //   - biosyn_event = "optout"        ← العميل ألغى الاشتراك في إيميلات المنصة
 //   - biosyn_event = "lead"          ← طلب تواصل أو تقديم محاضر من المنصة (بدون حد الطلبات العام)
 //   - biosyn_event = "expense"       ← تكلفة تشغيل من المنصة (حصة المحاضرين الفعلية أو التقديرية)
+//   - biosyn_event = "activity"      ← نشاط الطالب (دقائق المشاهدة، آخر دخول، الكورسات) ومصدره، والطلاب الجدد كعملاء محتملين
+//   - biosyn_event = "metrics"       ← مؤشرات الاشتراكات (MRR، التسرب، التجديد، القيمة الدائمة)
 import { createClient } from "jsr:@supabase/supabase-js@2";
 
 const ok = (b: unknown, s = 200) => new Response(JSON.stringify(b), { status: s, headers: { "Content-Type": "application/json" } });
@@ -117,6 +119,44 @@ Deno.serve(async (req) => {
     const title = (type === "instructor" ? "راجع تقديم المحاضر " : "رد على ") + name + (course ? ` (${course.slice(0, 60)})` : "");
     await db.from("tasks").insert({ title: title.slice(0, 200), due: today, contact_id: id });
     return ok({ ok: true, contact: id });
+  }
+
+  // ---------- نشاط الطالب على المنصة + مصدره ----------
+  if (ev === "activity") {
+    const email = /^\S+@\S+\.\S+$/.test(clip(o.email, 120)) ? clip(o.email, 120) : "";
+    const phone = clip(o.phone, 30);
+    if (!email) return ok({ ok: true, skipped: "no email" });
+    const n = (x: unknown) => Math.max(0, Math.round(Number(x) || 0));
+    const dt = (x: unknown) => /^\d{4}-\d{2}-\d{2}$/.test(clip(x, 10)) ? clip(x, 10) : "";
+    const pa = { su: dt(o.signup), ll: dt(o.last_login), wm: n(o.wmin), w30: n(o.w30), lw: dt(o.last_watch), cs: n(o.courses),
+      ld: n(o.lec_done), ce: n(o.certs), s1: clip(o.src_first, 60), s2: clip(o.src_signup, 60), ref: clip(o.ref, 80), ban: !!o.banned, at: today };
+    const src = pa.s2 || pa.s1;
+    const found = await findContact(db, email, phone);
+    if (found) {
+      const d = found.data;
+      const nd = { ...d, pa, phone: d.phone || phone, ...(src && (!d.src || d.src === "الموقع") ? { src } : {}), ...(pa.ref && !d.refBy ? { refBy: pa.ref } : {}),
+        ...(o.optout ? { okM: false } : {}) };
+      const { error } = await db.from("contacts").update({ data: nd }).eq("id", found.id);
+      if (error) return ok({ error: "contact: " + error.message }, 500);
+      return ok({ ok: true, contact: found.id });
+    }
+    if (o.banned) return ok({ ok: true, skipped: "banned" });
+    const id = newId("a");
+    const { error } = await db.from("contacts").insert({ id, data: {
+      name: clip(o.name, 80) || email.split("@")[0], phone, wa: "", email, type: "student", stage: "lead", src: src || "الموقع",
+      course: "", okM: !o.optout, okW: false, pa, ...(pa.ref ? { refBy: pa.ref } : {}),
+      log: [{ t: pa.su || today, x: "أنشأ حسابًا على المنصة" + (src ? " · المصدر: " + src : "") }] } });
+    if (error) return ok({ error: "contact: " + error.message }, 500);
+    return ok({ ok: true, contact: id, created: true });
+  }
+
+  // ---------- مؤشرات الاشتراكات ----------
+  if (ev === "metrics") {
+    const data = o.data && typeof o.data === "object" ? o.data : null;
+    if (!data || JSON.stringify(data).length > 20000) return ok({ error: "bad metrics" }, 400);
+    const { error } = await db.from("platform_metrics").upsert({ id: 1, data, updated_at: new Date().toISOString() });
+    if (error) return ok({ error: "metrics: " + error.message }, 500);
+    return ok({ ok: true });
   }
 
   // ---------- تكلفة تشغيل من المنصة (حصة المحاضرين الفعلية أو التقديرية) ----------
