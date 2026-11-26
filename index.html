@@ -443,13 +443,80 @@ body.aion .aib,body:has(.ov.on) .aib{display:none}
  button,select,input{min-height:44px}
 }
 @media print{.aib,.aip{display:none!important}}
+
+/* ===== السوشيال ===== */
+#t9{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='18' cy='5.5' r='2.5'/%3E%3Ccircle cx='6' cy='12' r='2.5'/%3E%3Ccircle cx='18' cy='18.5' r='2.5'/%3E%3Cpath d='m8.2 10.8 7.6-4.1M8.2 13.2l7.6 4.1'/%3E%3C/svg%3E")}
+.sc{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:14px;align-items:start}
+.sc>.sx,.sc>.swp{grid-column:1/-1}
+.sxh{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.sxh h4{margin:0}.sxa{margin-inline-start:auto;display:flex;gap:6px}
+.sncs{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.snc{display:flex;align-items:center;gap:8px;padding:6px 12px 6px 10px;border:1px solid var(--bd);border-radius:99px;background:var(--sf2);opacity:.7}
+.snc.on{opacity:1;border-color:color-mix(in srgb,var(--c) 45%,var(--bd))}
+.snc i{width:9px;height:9px;border-radius:50%;background:var(--mu)}.snc.on i{background:var(--c)}
+.snc b{font-size:13px}.snc small{font-size:11.5px;color:var(--mu)}
+.swp h4{margin:0 0 6px}.swr{display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--bd)}.swr span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:14px}
+.seg{display:inline-flex;border:1px solid var(--bd);border-radius:12px;padding:3px;gap:3px;background:var(--sf2);margin:2px 0 6px}
+.seg button{border:0;background:transparent;min-height:36px;padding:6px 16px;border-radius:9px;font-weight:600}
+.seg button.on{background:var(--card);box-shadow:0 1px 4px rgba(1,2,50,.12)}
+:root[data-theme="dark"] .seg button.on{background:#c6f84a;color:#010232}
+.scm textarea{width:100%;min-height:120px;resize:vertical;line-height:1.7}
+.scn{display:flex;gap:10px;font-size:12px;color:var(--mu);margin:-2px 0 6px}.dgt{color:var(--dg)}
+.smd{display:flex;flex-wrap:wrap;gap:8px;margin:2px 0 4px}
+.smi,.sad{position:relative;width:92px;height:92px;border-radius:12px;overflow:hidden;border:1px solid var(--bd);background:var(--sf2)}
+.smi img,.smi video{width:100%;height:100%;object-fit:cover;display:block}
+.smi em{position:absolute;bottom:4px;inset-inline-start:4px;font-style:normal;font-size:10.5px;background:rgba(1,2,50,.7);color:#fff;border-radius:6px;padding:0 5px}
+.smi button{position:absolute;top:4px;inset-inline-end:4px;min-height:0;width:24px;height:24px;padding:0;border-radius:50%;background:rgba(1,2,50,.72);color:#fff;border:0;font-size:15px;line-height:1}
+.sad{display:grid;place-items:center;text-align:center;font-size:12.5px;font-weight:600;padding:8px;cursor:pointer;border-style:dashed;color:var(--mu)}
+.sad:hover{border-color:var(--ac);color:var(--tx)}
+.snets{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.snt{display:flex;align-items:center;gap:9px;padding:9px 11px;border:1px solid var(--bd);border-radius:12px;cursor:pointer;background:var(--card);min-height:48px}
+.snt{position:relative}.snt input{position:absolute;opacity:0;pointer-events:none;width:1px!important;height:1px!important;min-height:0!important;padding:0;margin:0;inset-inline-start:8px;top:50%}
+.snt i{flex:none;width:18px;height:18px;border-radius:6px;border:2px solid var(--bd)}
+.snt.on{border-color:var(--c);background:color-mix(in srgb,var(--c) 9%,var(--card))}.snt.on i{background:var(--c);border-color:var(--c);box-shadow:inset 0 0 0 3px var(--card)}
+.snt span{display:flex;flex-direction:column;min-width:0}.snt b{font-size:13.5px}.snt small{font-size:11px;color:var(--mu);line-height:1.35}
+.snt.off{opacity:.5;cursor:not-allowed}
+.snt:has(input:focus-visible){outline:2px solid var(--ac);outline-offset:2px}
+.swg{border:1px solid var(--bd);border-radius:12px;padding:10px 12px;margin-top:8px;background:var(--sf2)}
+.swgh{display:flex;align-items:center;margin-bottom:6px}.swgh button{margin-inline-start:auto;min-height:32px;padding:3px 10px;font-size:12.5px}
+.swc{display:flex;align-items:center;gap:8px;padding:5px 0;font-size:14px}
+.stt{display:flex;gap:8px;align-items:flex-start;font-size:12.5px;line-height:1.6;margin-top:10px;color:var(--mu)}
+.sw2{margin-bottom:8px}
+.sls h4{margin:0}.sc .card2{text-align:start}.scm .cl{display:block;text-align:start}.scm .seg{display:flex;width:fit-content}.snt span{text-align:start;align-items:flex-start}.sls .pts{flex-wrap:wrap}.seg button{white-space:nowrap}@media(max-width:699px){.scm .seg{width:100%}}.swc input,.stt input{width:18px;height:18px;min-height:0!important;margin:2px 0 0;flex:none;accent-color:#25d366}.swc{justify-content:flex-start;text-align:start}
+.spc{display:flex;gap:12px;padding:12px 0;border-top:1px solid var(--bd)}
+.spt{position:relative;flex:none;width:74px;height:74px;border-radius:12px;overflow:hidden;background:var(--sf2);display:grid;place-items:center}
+.spt img,.spt video{width:100%;height:100%;object-fit:cover}.spt em{position:absolute;bottom:4px;inset-inline-end:4px;font-style:normal;font-size:11px;background:rgba(1,2,50,.7);color:#fff;border-radius:6px;padding:0 5px}
+.spx{font-size:12px;color:var(--mu)}
+.spb{flex:1;min-width:0}.sph{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.sph small{color:var(--mu);font-size:12px}
+.spb p{margin:6px 0;font-size:14px;line-height:1.6;overflow-wrap:anywhere}
+.snbs{display:flex;flex-wrap:wrap;gap:5px}
+.snb{font-size:11.5px;font-weight:600;border-radius:99px;padding:2px 9px;border:1px solid color-mix(in srgb,var(--c) 40%,var(--bd));text-decoration:none;color:inherit;background:var(--sf2)}
+.snb.ok{background:color-mix(in srgb,var(--c) 14%,var(--card))}.snb.dg{border-color:var(--dg);color:var(--dg)}
+.ser{font-size:12px;color:var(--dg);margin-top:4px;overflow-wrap:anywhere}
+.spa{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.spa button{min-height:36px;padding:5px 12px;font-size:13px}
+.shl{display:flex;flex-direction:column;border:1px solid var(--bd);border-radius:12px;overflow:hidden}
+.shr{display:flex;align-items:center;gap:10px;padding:10px 12px;border-top:1px solid var(--bd)}.shr:first-child{border-top:0}
+.shr>span{flex:1;min-width:0}.shr>div{display:flex;gap:6px;flex:none}.shr.dn>span{color:var(--mu)}
+.shr button,.shr .btn{min-height:38px;padding:6px 12px}
+.btn{display:inline-flex;align-items:center;border:1px solid var(--bd);border-radius:10px;text-decoration:none;color:inherit;background:var(--card);font-size:14px}
+.sst{margin:0 0 12px;padding-inline-start:20px;line-height:1.8;font-size:14px}
+@media(max-width:1023px){
+ .sc{grid-template-columns:minmax(0,1fr)}
+ .tabs #t9{display:none!important}
+}
+@media(max-width:699px){
+ .snets{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .seg{display:flex}.seg button{flex:1}
+ .sxa{width:100%}.sxa button{flex:1}
+ .spt{width:60px;height:60px}
+ .smi,.sad{width:calc((100% - 16px)/3);height:auto;aspect-ratio:1}
+}
 </style></head><body>
 <header><h1><button class="gsb lgb" id="lng" onclick="setLang()"></button><button class="gsb qnb" id="qnew" type="button" onclick="quickNew()" title="إنشاء جديد (Alt+N)">+ جديد</button><button class="gsb thb" id="thm" type="button" onclick="thmSet(thmGet()==='dark'?'light':'dark')" aria-label="تبديل الوضع الفاتح والكحلي"></button><button class="gsb" id="gs" title="بحث شامل">🔍 بحث</button><span class="brand">Biosyn <span>CRM</span></span><span class="crumb"><small id="crb">Biosyn Eg</small><b id="ptl">الرئيسية</b></span> <span id="rb" class="tag" style="font-size:11px;vertical-align:middle"></span></h1>
 <div class="stats"><div class="st"><b id="s1">0</b><small>إجمالي جهات الاتصال</small></div><div class="st"><b id="s2">0</b><small>مشتركين</small></div><div class="st"><b id="s3">0</b><small>تجديد قريب</small></div></div></header>
 <div id="warn" class="note" style="display:none">التخزين الدائم غير متاح في هذا العرض، البيانات مؤقتة حتى إغلاق الصفحة.</div>
 <div class="bar"><input id="q" placeholder="ابحث بالاسم أو رقم الجوال أو البريد الإلكتروني"><button class="pri" id="add">+ إدخال عميل</button><button id="inst_b">+ تقسيط</button><button id="exp">تصدير CSV</button><button id="expx">Excel</button></div>
 <div class="fl"><select id="ft"><option value="">كل الأنواع</option><option value="student">طالب</option><option value="instructor">محاضر</option><option value="partner">جهة / شراكة</option></select><select id="fd"><option value="">الكل</option><option value="due">تجديد قريب</option><option value="late">متابعة متأخرة</option><option value="hot">الأسخن 🔥</option></select></div>
-<nav class="tabs" aria-label="القائمة الرئيسية"><div class="sbh"><i class="sbm"></i><div><b>Biosyn Eg</b><small>إدارة العملاء</small></div></div><small class="sbl">التشغيل</small><button id="t0" class="on">الرئيسية</button><button id="t1">العملاء</button><button id="t6">الرسائل</button><button id="t7">الأنشطة</button><small class="sbl">المالية والتسويق</small><button id="t3">الحسابات</button><button id="t4">الحملات</button><button id="t8">التقارير</button><small class="sbl">النظام</small><button id="t5">الإعدادات</button><button id="tmore" type="button" onclick="moreSheet()">المزيد</button><div class="sbf"><a href="https://biosyneg.com" target="_blank" rel="noopener">biosyneg.com ↗</a><button type="button" class="sbo" onclick="signOut()">تسجيل الخروج</button></div></nav><button id="aib" class="aib" type="button" onclick="aiToggle()" aria-label="اسأل المساعد الذكي"><span>✦</span> اسأل</button><div id="aip" class="aip" hidden role="dialog" aria-label="مساعد Biosyn"></div>
+<nav class="tabs" aria-label="القائمة الرئيسية"><div class="sbh"><i class="sbm"></i><div><b>Biosyn Eg</b><small>إدارة العملاء</small></div></div><small class="sbl">التشغيل</small><button id="t0" class="on">الرئيسية</button><button id="t1">العملاء</button><button id="t6">الرسائل</button><button id="t7">الأنشطة</button><small class="sbl">المالية والتسويق</small><button id="t3">الحسابات</button><button id="t4">الحملات</button><button id="t9">السوشيال</button><button id="t8">التقارير</button><small class="sbl">النظام</small><button id="t5">الإعدادات</button><button id="tmore" type="button" onclick="moreSheet()">المزيد</button><div class="sbf"><a href="https://biosyneg.com" target="_blank" rel="noopener">biosyneg.com ↗</a><button type="button" class="sbo" onclick="signOut()">تسجيل الخروج</button></div></nav><button id="aib" class="aib" type="button" onclick="aiToggle()" aria-label="اسأل المساعد الذكي"><span>✦</span> اسأل</button><div id="aip" class="aip" hidden role="dialog" aria-label="مساعد Biosyn"></div>
 <div id="view"></div>
 <div class="ov" id="ov"><div class="md" id="md"></div></div>
 <div class="ov on lgv" id="lg"><div class="md" id="lgb"></div></div>
@@ -1049,16 +1116,16 @@ function applyRole(){
  $("rb").textContent=RN[ROLE];
  setPerms();
  if(!P.fin)$("t3").style.display="none";
- if(!P.camp)$("t4").style.display="none";
+ if(!P.camp){$("t4").style.display="none";$("t9").style.display="none"}
  if(!P.inbox)$("t6").style.display="none";
  $("inst_b").style.display=P.fin?"":"none";if(!P.cw){$("add").style.display="none";$("exp").style.display="none"}
  if(ROLE==="none")document.querySelectorAll(".tabs,.bar,.fl,.stats").forEach(e=>e.style.display="none");
  render();
 }
 function goTab(n){
- if(n===3&&!P.fin||n===4&&!P.camp||n===6&&!P.inbox)return;
+ if(n===3&&!P.fin||(n===4||n===9)&&!P.camp||n===6&&!P.inbox)return;
  tab=n;setPT(n);try{sessionStorage.setItem("tab",n);history.replaceState(null,"","#t"+n)}catch(e){}
- [0,1,6,7,3,4,8,5].forEach(m=>{const b=$("t"+m);if(b)b.className=m===n?"on":""});
+ [0,1,6,7,3,4,9,8,5].forEach(m=>{const b=$("t"+m);if(b)b.className=m===n?"on":""});
  document.querySelectorAll(".bar,.fl,.stats").forEach(e=>e.style.display=n>=3||n===0?"none":"");render();
 }
 /* ===== صندوق الرسائل الموحّد ===== */
@@ -1327,8 +1394,8 @@ function bindHist(v){
 const LIM={};let TLIM=100;
 
 /* ===== واجهة المؤسسات: عناوين الصفحات، عرض القائمة، مسار العملاء، الرسوم ===== */
-const PGN={0:"الرئيسية",1:"العملاء",6:"الرسائل",7:"الأنشطة",3:"الحسابات",4:"الحملات",8:"التقارير",5:"الإعدادات"};
-function setPT(n){subBuild();setTimeout(subMark,0);const t=$("ptl");if(t)t.textContent=PGN[n]||"";const c=$("crb");if(c)c.textContent="Biosyn Eg · "+(n===3||n===4||n===8?"المالية والتسويق":n===5?"النظام":"التشغيل")}
+const PGN={0:"الرئيسية",1:"العملاء",6:"الرسائل",7:"الأنشطة",3:"الحسابات",4:"الحملات",9:"السوشيال ميديا",8:"التقارير",5:"الإعدادات"};
+function setPT(n){subBuild();setTimeout(subMark,0);const t=$("ptl");if(t)t.textContent=PGN[n]||"";const c=$("crb");if(c)c.textContent="Biosyn Eg · "+(n===3||n===4||n===8||n===9?"المالية والتسويق":n===5?"النظام":"التشغيل")}
 addEventListener("keydown",e=>{if((e.ctrlKey||e.metaKey)&&!e.altKey&&String(e.key).toLowerCase()==="k"){if(typeof openSearch==="function"&&$("lg")&&!$("lg").classList.contains("on")){e.preventDefault();openSearch()}}});
 // العملاء: لوحة أو قائمة، فلتر المرحلة، الترتيب
 let SF="";const LS={k:"",d:1,p:0};
@@ -1615,16 +1682,217 @@ async function aiAsk(q){AI.msgs.push({role:"user",content:q});AI.busy=true;aiRen
 function aiToggle(){AI.open=!AI.open;aiRender()}
 // ---------- قائمة "المزيد" على الموبايل والتابلت ----------
 function moreSheet(){
- const it=[[3,"الحسابات",P.fin],[4,"الحملات",P.camp],[8,"التقارير",true],[5,"الإعدادات",true]].filter(x=>x[2]);
+ const it=[[3,"الحسابات",P.fin],[4,"الحملات",P.camp],[9,"السوشيال",P.camp],[8,"التقارير",true],[5,"الإعدادات",true]].filter(x=>x[2]);
  $("md").innerHTML=`<h2 style="margin:0 0 12px;font-size:18px">المزيد</h2><div class="qn">${it.map(([n,l])=>`<button type="button" data-mg="${n}" class="mg mg${n}">${l}</button>`).join("")}</div>
  <div class="qn"><button type="button" id="mm_ai">✦ اسأل المساعد</button><button type="button" id="mm_th">${thmGet()==="dark"?"الوضع الفاتح":"الوضع الكحلي"}</button><button type="button" id="mm_lg">${(document.documentElement.lang||"ar")==="en"?"العربية":"English"}</button><button type="button" id="mm_out" class="dgb">تسجيل الخروج</button></div><div class="row"><button id="mm_x">إغلاق</button></div>`;
  $("md").querySelectorAll("[data-mg]").forEach(b=>b.onclick=()=>{close();goTab(+b.dataset.mg)});
  $("mm_ai").onclick=()=>{close();AI.open=true;aiRender()};$("mm_th").onclick=()=>{close();thmSet(thmGet()==="dark"?"light":"dark")};
  $("mm_lg").onclick=()=>{close();setLang()};$("mm_out").onclick=()=>signOut();$("mm_x").onclick=close;$("ov").classList.add("on")}
+/* ===== السوشيال ميديا ===== */
+const SNET=[["facebook","فيسبوك","#1877f2"],["instagram","إنستجرام","#e1306c"],["tiktok","تيك توك","#111111"],["twitter","X","#3a3a3a"],["snapchat","سناب شات","#e6c800"],["whatsapp","جروبات واتساب","#25d366"]];
+const SKIND=[["post","بوست"],["story","ستوري"],["reel","ريلز"]];
+const SSTAT={draft:["مسودة","mu"],scheduled:["مجدول","ren"],publishing:["جاري النشر","ren"],published:["اتنشر","ok"],partial:["اتنشر جزئيًا","ren"],failed:["فشل","dg"],cancelled:["ملغي","mu"],manual:["يدوي","ren"],pending:["في الانتظار","ren"]};
+const SOC={posts:[],groups:[],st:null,f:"up",loaded:false,busy:false,up:0,d:null};
+const sNew=()=>({id:null,kind:"post",cap:"",media:[],nets:["facebook","instagram"],wa:[],when:"",later:false,tt:false});
+const snm=k=>(SNET.find(n=>n[0]===k)||[k,k])[1];
+async function socCall(body){try{const{data,error}=await SB.functions.invoke("social",{body});if(error){let m="تعذر تنفيذ الطلب";try{const j=await error.context.json();if(j&&j.error)m=j.error}catch(e){}return{error:m}}return{data}}catch(e){return{error:"تعذر الاتصال بالخادم"}}}
+async function socLoad(force){
+ if(SOC.loaded&&!force)return;SOC.loaded=true;
+ const[a,b,c]=await Promise.all([SB.from("social_posts").select("*").order("created_at",{ascending:false}).limit(300),SB.from("wa_groups").select("*").order("name"),socCall({op:"status"})]);
+ SOC.posts=a.data||[];SOC.groups=b.data||[];SOC.st=c.data||{connected:false,accounts:[],error:c.error};
+ if(tab===9)render();
+}
+const sAcc=k=>((SOC.st&&SOC.st.accounts)||[]).find(a=>a.platform===k&&a.active);
+// شروط كل منصة حسب نوع المحتوى والوسائط — ترجع سبب المنع أو ""
+function sRule(k,d){
+ const im=d.media.filter(m=>m.type==="image").length,vd=d.media.filter(m=>m.type==="video").length,n=d.media.length;
+ if(d.kind==="story"){if(["tiktok","twitter"].includes(k))return "مفيش ستوري على "+snm(k);if(n!==1)return "الستوري صورة أو فيديو واحد"}
+ if(d.kind==="reel"){if(vd!==1||n!==1)return "الريلز فيديو واحد بس"}
+ if(k==="instagram"&&!n)return "إنستجرام لازم صورة أو فيديو";
+ if(k==="tiktok"&&!n)return "تيك توك لازم فيديو أو صور";
+ if(k==="tiktok"&&vd&&n>1)return "تيك توك: فيديو واحد أو صور بس";
+ if(k==="snapchat"&&n!==1)return "سناب شات: صورة أو فيديو واحد";
+ if(k==="twitter"&&(vd&&n>1||im>4))return "X: لحد 4 صور أو فيديو واحد";
+ if(vd>1)return "فيديو واحد في البوست";
+ return "";
+}
+function social(v){
+ if(!P.camp){v.innerHTML='<div class="empty">صفحة السوشيال محتاجة صلاحية الحملات.</div>';return}
+ socLoad();const d=SOC.d||(SOC.d=sNew());
+ const st=SOC.st,acc=st&&st.accounts||[];
+ const chips=SNET.map(([k,l,c])=>{const on=k==="whatsapp"?SOC.groups.filter(g=>g.active).length:sAcc(k);const t=k==="whatsapp"?(on?on+" جروب":"ضيف جروبات"):on?"@"+(on.username||on.name):k==="snapchat"?"مشاركة يدوية":"مش مربوط";return `<span class="snc ${on?"on":""}" style="--c:${c}"><i></i><b>${l}</b><small>${esc(t)}</small></span>`}).join("");
+ const L=SOC.posts.filter(p=>SOC.f==="up"?["scheduled","publishing"].includes(p.status):SOC.f==="done"?["published","partial"].includes(p.status):SOC.f==="draft"?p.status==="draft":["failed","cancelled"].includes(p.status));
+ const cnt=f=>SOC.posts.filter(p=>f==="up"?["scheduled","publishing"].includes(p.status):f==="done"?["published","partial"].includes(p.status):f==="draft"?p.status==="draft":["failed","cancelled"].includes(p.status)).length;
+ const pend=SOC.posts.filter(p=>sPending(p)>0);
+ v.innerHTML=`<div class="ac sc" style="padding-top:12px">
+ <div class="card2 sx"><div class="sxh"><h4>الحسابات المربوطة</h4><div class="sxa"><button type="button" id="so_g">جروبات واتساب</button><button type="button" id="so_k">${st&&st.connected?"إدارة الربط":"اربط الحسابات"}</button></div></div>
+ ${st?"":'<div class="lg" style="padding:6px 0">جاري التحميل…</div>'}${st&&st.error?`<div class="note">${esc(st.error)}</div>`:""}<div class="sncs">${chips}</div></div>
+ ${pend.length?`<div class="card2 swp"><h4>محتاج تنشره يدويًا (${pend.length})</h4>${pend.slice(0,5).map(p=>`<div class="swr"><span>${esc(sKindL(p.kind))} · ${esc(String(p.caption||"").slice(0,70)||"بدون نص")}</span><button type="button" class="pri" data-sw="${p.id}">شارك (${sPending(p)} متبقي)</button></div>`).join("")}</div>`:""}
+ <div class="card2 scm"><h4>${d.id?"تعديل":"منشور جديد"}</h4>
+  <div class="seg" role="tablist">${SKIND.map(([k,l])=>`<button type="button" data-sk="${k}" class="${d.kind===k?"on":""}">${l}</button>`).join("")}</div>
+  <label class="cl" for="so_c">النص</label><textarea id="so_c" rows="5" placeholder="اكتب البوست… الهاشتاجات والروابط هنا">${esc(d.cap)}</textarea>
+  <div class="scn"><span id="so_n">${[...d.cap].length} حرف</span>${d.nets.includes("twitter")&&[...d.cap].length>280?'<span class="dgt">X هياخد أول 280 حرف بس</span>':""}</div>
+  <label class="cl">الصور / الفيديو</label>
+  <div class="smd">${d.media.map((m,i)=>`<div class="smi">${m.type==="video"?`<video src="${esc(m.url)}" muted playsinline preload="metadata"></video><em>فيديو</em>`:`<img src="${esc(m.url)}" alt="">`}<button type="button" data-rm="${i}" aria-label="شيل">×</button></div>`).join("")}
+  <label class="sad">${SOC.up?`جاري الرفع (${SOC.up})…`:"+ أضف صور أو فيديو"}<input type="file" id="so_f" accept="image/jpeg,image/png,image/webp,video/mp4,video/quicktime" multiple hidden></label></div>
+  <small class="lg">الحد 50 ميجا للملف. الستوري والريلز بالطول (9:16).</small>
+  <label class="cl">انشر على</label>
+  <div class="snets">${SNET.map(([k,l,c])=>{const why=k==="whatsapp"?(d.media.length>1?"":""):sRule(k,d);const on=d.nets.includes(k)&&!why;const note=why||(k==="whatsapp"?"مشاركة بنقرة لكل جروب":k!=="snapchat"&&st&&!sAcc(k)?"مش مربوط":k==="snapchat"&&!sAcc(k)?"مشاركة يدوية":"");return `<label class="snt ${on?"on":""} ${why?"off":""}" style="--c:${c}"><input type="checkbox" data-sn="${k}" ${on?"checked":""} ${why?"disabled":""}><i></i><span><b>${l}</b>${note?`<small>${esc(note)}</small>`:""}</span></label>`}).join("")}</div>
+  ${d.nets.includes("whatsapp")?`<div class="swg"><div class="swgh"><b>الجروبات</b>${SOC.groups.length?`<button type="button" id="so_wa">${d.wa.length===SOC.groups.filter(g=>g.active).length?"شيل الكل":"اختار الكل"}</button>`:""}</div>${SOC.groups.filter(g=>g.active).map(g=>`<label class="swc"><input type="checkbox" data-wg="${g.id}" ${d.wa.includes(g.id)?"checked":""}> ${esc(g.name)}</label>`).join("")||'<div class="lg">مفيش جروبات لسه — اضغط "جروبات واتساب" فوق وضيفها.</div>'}</div>`:""}
+  ${d.nets.includes("tiktok")&&!sRule("tiktok",d)?`<label class="stt"><input type="checkbox" id="so_tt" ${d.tt?"checked":""}> بنشري على تيك توك أوافق على <a href="https://www.tiktok.com/legal/page/global/music-usage-confirmation/en" target="_blank" rel="noopener">تأكيد استخدام الموسيقى</a> و<a href="https://www.tiktok.com/legal/page/global/bc-policy/en" target="_blank" rel="noopener">سياسة المحتوى التجاري</a>، والمنشور هيظهر للجميع.</label>`:""}
+  <label class="cl">التوقيت</label>
+  <div class="seg sw2"><button type="button" data-sl="0" class="${d.later?"":"on"}">انشر دلوقتي</button><button type="button" data-sl="1" class="${d.later?"on":""}">جدولة</button></div>
+  ${d.later?`<input type="datetime-local" id="so_w" value="${esc(d.when)}" min="${sLocal(new Date(Date.now()+5*60e3))}">`:""}
+  <div class="row"><button type="button" class="pri" id="so_go" ${SOC.busy||SOC.up?"disabled":""}>${SOC.busy?"جاري…":d.later?"جدولة المنشور":"انشر الآن"}</button><button type="button" id="so_dr" ${SOC.busy||SOC.up?"disabled":""}>حفظ مسودة</button>${d.id||d.cap||d.media.length?'<button type="button" id="so_cl">جديد</button>':""}</div>
+ </div>
+ <div class="card2 sls"><div class="pts" style="padding:0 0 10px">${[["up","المجدول"],["done","المنشور"],["draft","المسودات"],["fail","فشل / ملغي"]].map(([k,l])=>`<button type="button" data-sf="${k}" class="${SOC.f===k?"on":""}">${l}<i>${cnt(k)}</i></button>`).join("")}</div>
+ ${L.length?L.map(sCard).join(""):`<div class="empty" style="padding:20px">${SOC.f==="up"?"مفيش منشورات مجدولة. جدول أول بوست من فوق.":SOC.f==="draft"?"مفيش مسودات.":SOC.f==="done"?"لسه مفيش حاجة اتنشرت.":"مفيش حاجة فشلت. تمام."}</div>`}</div>
+ </div>`;
+ sBind(v);
+}
+const sKindL=k=>(SKIND.find(x=>x[0]===k)||["","بوست"])[1];
+const sLocal=dt=>{const z=new Date(dt.getTime()-dt.getTimezoneOffset()*6e4);return z.toISOString().slice(0,16)};
+const sWhen=p=>p.when_at?new Date(p.when_at).toLocaleString("ar-EG",{weekday:"short",day:"numeric",month:"short",hour:"numeric",minute:"2-digit"}):new Date(p.created_at).toLocaleString("ar-EG",{day:"numeric",month:"short",hour:"numeric",minute:"2-digit"});
+function sManual(p){const o=[];if((p.nets||[]).includes("whatsapp"))(p.wa_groups||[]).forEach(g=>o.push("wa:"+g));if((p.results||{}).snapchat&&p.results.snapchat.status==="manual")o.push("snapchat");return o}
+function sPending(p){if(["draft","cancelled","failed"].includes(p.status))return 0;if(p.when_at&&new Date(p.when_at)>new Date())return 0;return sManual(p).filter(k=>!(p.manual||{})[k]).length}
+function sCard(p){
+ const m=(p.media||[])[0],s=SSTAT[p.status]||[p.status,"mu"],R=p.results||{};
+ const nets=(p.nets||[]).map(k=>{if(k==="whatsapp"){const all=(p.wa_groups||[]).length,dn=(p.wa_groups||[]).filter(g=>(p.manual||{})["wa:"+g]).length;return `<span class="snb ${dn===all&&all?"ok":"ren"}" style="--c:#25d366">واتساب ${dn}/${all}</span>`}
+  const r=R[k];const x=r?(r.status==="manual"&&(p.manual||{}).snapchat?SSTAT.published:SSTAT[r.status]||[r.status,"mu"]):p.status==="draft"?null:SSTAT.pending;
+  return r&&r.url?`<a class="snb ${x[1]}" href="${esc(r.url)}" target="_blank" rel="noopener" style="--c:${(SNET.find(n=>n[0]===k)||[])[2]}">${snm(k)} ↗</a>`:`<span class="snb ${x?x[1]:"mu"}" title="${esc(r&&r.error||"")}" style="--c:${(SNET.find(n=>n[0]===k)||[])[2]}">${snm(k)}${x?" · "+x[0]:""}</span>`}).join("");
+ const errs=Object.entries(R).filter(([k,r])=>r&&r.error).map(([k,r])=>`<div class="ser">${snm(k)}: ${esc(r.error)}</div>`).join("");
+ const pend=sPending(p);
+ return `<div class="spc"><div class="spt">${m?m.type==="video"?`<video src="${esc(m.url)}" muted playsinline preload="metadata"></video>`:`<img src="${esc(m.url)}" alt="" loading="lazy">`:'<span class="spx">نص</span>'}${(p.media||[]).length>1?`<em>+${p.media.length-1}</em>`:""}</div>
+ <div class="spb"><div class="sph"><span class="hc ${s[1]==="ok"?"ok":s[1]==="dg"?"idle":"weak"}">${s[0]}</span><small>${esc(sKindL(p.kind))} · ${esc(sWhen(p))}</small></div>
+ <p>${esc(String(p.caption||"").slice(0,180))||'<span class="lg">بدون نص</span>'}</p><div class="snbs">${nets}</div>${errs}
+ <div class="spa">${pend?`<button type="button" class="pri" data-sw="${p.id}">شارك يدويًا (${pend})</button>`:""}${p.status==="draft"?`<button type="button" data-se="${p.id}">تعديل</button><button type="button" class="pri" data-sp="${p.id}">انشر</button>`:""}${p.status==="scheduled"?`<button type="button" data-sc="${p.id}">إلغاء الجدولة</button>`:""}${["failed","cancelled","published","partial"].includes(p.status)?`<button type="button" data-sd="${p.id}">نسخة جديدة</button>`:""}${["draft","failed","cancelled"].includes(p.status)?`<button type="button" class="dgb" data-sx="${p.id}">حذف</button>`:""}</div></div></div>`;
+}
+function sBind(v){
+ const d=SOC.d,re=()=>render();
+ const q=(s,f)=>v.querySelectorAll(s).forEach(f);
+ q("[data-sk]",b=>b.onclick=()=>{d.kind=b.dataset.sk;re()});
+ q("[data-sf]",b=>b.onclick=()=>{SOC.f=b.dataset.sf;re()});
+ q("[data-sl]",b=>b.onclick=()=>{d.later=b.dataset.sl==="1";if(d.later&&!d.when)d.when=sLocal(new Date(Date.now()+60*60e3));re()});
+ const c=$("so_c");if(c)c.oninput=()=>{d.cap=c.value;const n=$("so_n");if(n)n.textContent=[...d.cap].length+" حرف"};
+ if(c)c.onchange=()=>{if(d.nets.includes("twitter"))re()};
+ const w=$("so_w");if(w)w.onchange=()=>{d.when=w.value};
+ const tt=$("so_tt");if(tt)tt.onchange=()=>{d.tt=tt.checked};
+ q("[data-sn]",i=>i.onchange=()=>{const k=i.dataset.sn;d.nets=i.checked?[...new Set([...d.nets,k])]:d.nets.filter(x=>x!==k);if(k==="whatsapp"&&i.checked&&!d.wa.length)d.wa=SOC.groups.filter(g=>g.active).map(g=>g.id);re()});
+ q("[data-wg]",i=>i.onchange=()=>{const g=i.dataset.wg;d.wa=i.checked?[...new Set([...d.wa,g])]:d.wa.filter(x=>x!==g)});
+ const wa=$("so_wa");if(wa)wa.onclick=()=>{const all=SOC.groups.filter(g=>g.active).map(g=>g.id);d.wa=d.wa.length===all.length?[]:all;re()};
+ q("[data-rm]",b=>b.onclick=()=>{d.media.splice(+b.dataset.rm,1);re()});
+ const f=$("so_f");if(f)f.onchange=()=>sUpload([...f.files]);
+ const go=$("so_go");if(go)go.onclick=()=>sSave(true);
+ const dr=$("so_dr");if(dr)dr.onclick=()=>sSave(false);
+ const cl=$("so_cl");if(cl)cl.onclick=()=>{SOC.d=sNew();re()};
+ const k=$("so_k");if(k)k.onclick=sConnect;
+ const g=$("so_g");if(g)g.onclick=sGroups;
+ q("[data-sw]",b=>b.onclick=()=>sShare(b.dataset.sw));
+ q("[data-sp]",b=>b.onclick=()=>sPublish(b.dataset.sp));
+ q("[data-sc]",b=>b.onclick=async()=>{if(!confirm("إلغاء جدولة المنشور ده؟"))return;const r=await socCall({op:"cancel",id:b.dataset.sc});if(r.error){toast(r.error);return}toast("اتلغت الجدولة");socLoad(true)});
+ q("[data-sx]",b=>b.onclick=async()=>{if(!confirm("حذف المنشور ده نهائيًا؟"))return;const p=SOC.posts.find(x=>x.id===b.dataset.sx);await SB.from("social_posts").delete().eq("id",b.dataset.sx);const paths=(p&&p.media||[]).map(m=>m.path).filter(Boolean);if(paths.length&&!SOC.posts.some(x=>x.id!==p.id&&(x.media||[]).some(m=>paths.includes(m.path))))SB.storage.from("social").remove(paths).catch(()=>{});toast("اتحذف");socLoad(true)});
+ q("[data-se]",b=>b.onclick=()=>{const p=SOC.posts.find(x=>x.id===b.dataset.se);if(!p)return;SOC.d={id:p.id,kind:p.kind,cap:p.caption||"",media:[...(p.media||[])],nets:[...(p.nets||[])],wa:[...(p.wa_groups||[])],when:p.when_at?sLocal(new Date(p.when_at)):"",later:!!p.when_at,tt:false};re();window.scrollTo({top:0,behavior:"smooth"})});
+ q("[data-sd]",b=>b.onclick=()=>{const p=SOC.posts.find(x=>x.id===b.dataset.sd);if(!p)return;SOC.d={...sNew(),kind:p.kind,cap:p.caption||"",media:[...(p.media||[])],nets:[...(p.nets||[])],wa:[...(p.wa_groups||[])]};re();window.scrollTo({top:0,behavior:"smooth"})});
+}
+async function sUpload(files){
+ const d=SOC.d;
+ for(const f of files){
+  const vid=/^video\//.test(f.type);if(!/^(image\/(jpeg|png|webp)|video\/(mp4|quicktime))$/.test(f.type)){toast("نوع الملف ده مش مدعوم: "+f.name);continue}
+  if(f.size>50*1024*1024){toast("الملف أكبر من 50 ميجا: "+f.name);continue}
+  SOC.up++;render();
+  const ext=(f.name.split(".").pop()||"bin").toLowerCase().replace(/[^a-z0-9]/g,"").slice(0,5)||"bin";
+  const path=new Date().toISOString().slice(0,7)+"/"+crypto.randomUUID()+"."+ext;
+  const{error}=await SB.storage.from("social").upload(path,f,{contentType:f.type,cacheControl:"31536000"});
+  SOC.up--;
+  if(error){toast("تعذر رفع "+f.name);render();continue}
+  const url=SB.storage.from("social").getPublicUrl(path).data.publicUrl;
+  d.media.push({url,path,type:vid?"video":"image",name:f.name.slice(0,80)});render();
+ }
+}
+async function sSave(pub){
+ const d=SOC.d;const c=$("so_c");if(c)d.cap=c.value;const w=$("so_w");if(w)d.when=w.value;
+ const nets=d.nets.filter(k=>k==="whatsapp"||!sRule(k,d));
+ if(!d.cap.trim()&&!d.media.length){toast("اكتب نص أو ضيف صورة/فيديو");return}
+ if(pub){
+  if(!nets.length){toast("اختار منصة واحدة على الأقل");return}
+  if(nets.includes("whatsapp")&&!d.wa.length){toast("اختار جروبات الواتساب");return}
+  if(nets.includes("tiktok")&&!d.tt){toast("وافق على شروط تيك توك الأول");return}
+  const need=nets.filter(k=>!["whatsapp","snapchat"].includes(k)&&!sAcc(k));
+  if(need.length&&!confirm(need.map(snm).join(" و")+" مش مربوط، هيتشال من النشر. تكمل؟"))return;
+  if(d.later){const t=new Date(d.when);if(!d.when||isNaN(t)||t<new Date(Date.now()+60e3)){toast("اختار وقت جدولة في المستقبل");return}}
+ }
+ const nets2=pub?nets.filter(k=>["whatsapp","snapchat"].includes(k)||sAcc(k)):nets;
+ const row={kind:d.kind,caption:d.cap.trim(),media:d.media,nets:nets2,wa_groups:nets2.includes("whatsapp")?d.wa:[],when_at:d.later&&d.when?new Date(d.when).toISOString():null,status:"draft",updated_at:new Date().toISOString()};
+ SOC.busy=true;render();
+ const r=d.id?await SB.from("social_posts").update(row).eq("id",d.id).select("id").single():await SB.from("social_posts").insert(row).select("id").single();
+ if(r.error){SOC.busy=false;toast("تعذر الحفظ");render();return}
+ const id=r.data.id;
+ if(!pub){SOC.busy=false;SOC.d=sNew();SOC.f="draft";toast("اتحفظت المسودة");await socLoad(true);return}
+ await sPublish(id,true);
+}
+async function sPublish(id,fromForm){
+ SOC.busy=true;render();
+ const r=await socCall({op:"publish",id});SOC.busy=false;
+ if(r.error){toast(r.error);await socLoad(true);return}
+ if(fromForm)SOC.d=sNew();
+ const st=r.data.status;SOC.f=st==="scheduled"?"up":st==="failed"?"fail":"done";
+ toast(st==="scheduled"?"اتجدول ✓":st==="failed"?"النشر فشل — شوف السبب في الكارت":"اتبعت للنشر ✓");
+ await socLoad(true);
+ const p=SOC.posts.find(x=>x.id===id);if(p&&sPending(p))sShare(id);
+}
+// مشاركة يدوية: جروب جروب في واتساب (وسناب شات لو مش مربوط)
+async function sFiles(p){const out=[];for(const m of (p.media||[]).slice(0,10)){try{const b=await (await fetch(m.url)).blob();out.push(new File([b],m.name||("biosyn."+(m.type==="video"?"mp4":"jpg")),{type:b.type}))}catch(e){}}return out}
+function sShare(id){
+ const p=SOC.posts.find(x=>x.id===id);if(!p)return;
+ const items=sManual(p).map(k=>k==="snapchat"?{k,n:"سناب شات",link:""}:(g=>({k,n:g?g.name:"جروب محذوف",link:g&&g.link||""}))(SOC.groups.find(g=>"wa:"+g.id===k)));
+ const can=!!(navigator.share&&navigator.canShare);
+ const draw=()=>{const M=p.manual||{};$("md").innerHTML=`<h2 style="margin:0 0 4px;font-size:18px">شارك ${esc(sKindL(p.kind))}</h2>
+ <p class="lg" style="margin:0 0 12px">${can?"اضغط \"شارك\" واختار الجروب من واتساب، وبعدين ارجع هنا. هيتعلّم تلقائيًا.":"على الكمبيوتر: انسخ النص ونزّل الصورة، افتح الجروب والصقهم."}</p>
+ ${can?"":`<div class="row" style="margin:0 0 10px"><button type="button" id="sh_cp">انسخ النص</button>${(p.media||[]).length?'<button type="button" id="sh_dl">نزّل الوسائط</button>':""}</div>`}
+ <div class="shl">${items.map(it=>`<div class="shr ${M[it.k]?"dn":""}"><span>${esc(it.n)}${M[it.k]?" ✓":""}</span><div>${can?`<button type="button" class="${M[it.k]?"":"pri"}" data-sh="${esc(it.k)}">${M[it.k]?"تاني":"شارك"}</button>`:it.link?`<a class="btn" href="${esc(it.link)}" target="_blank" rel="noopener">افتح الجروب</a>`:""}<button type="button" data-sm="${esc(it.k)}">${M[it.k]?"تراجع":"تم"}</button></div></div>`).join("")}</div>
+ <div class="row"><button type="button" id="sh_x">إغلاق</button></div>`;
+ $("sh_x").onclick=()=>{close();render()};
+ const cp=$("sh_cp");if(cp)cp.onclick=async()=>{try{await navigator.clipboard.writeText(p.caption||"");toast("اتنسخ النص")}catch(e){toast("تعذر النسخ")}};
+ const dl=$("sh_dl");if(dl)dl.onclick=async()=>{const fs=await sFiles(p);const D=await window.claude.use("downloads").catch(()=>null);for(const f of fs){try{await D.save({filename:f.name,data:f})}catch(e){}}};
+ $("md").querySelectorAll("[data-sm]").forEach(b=>b.onclick=()=>mark(b.dataset.sm,!(p.manual||{})[b.dataset.sm]));
+ $("md").querySelectorAll("[data-sh]").forEach(b=>b.onclick=async()=>{b.disabled=true;b.textContent="بجهّز…";const fs=await sFiles(p);const data={text:p.caption||""};if(fs.length&&navigator.canShare({files:fs}))data.files=fs;try{await navigator.share(data);await mark(b.dataset.sh,true)}catch(e){if(e.name!=="AbortError")toast("المشاركة مش متاحة هنا");draw()}});
+ };
+ const mark=async(k,on)=>{const M={...(p.manual||{})};if(on)M[k]=new Date().toISOString();else delete M[k];p.manual=M;await SB.from("social_posts").update({manual:M}).eq("id",p.id);draw()};
+ draw();$("ov").classList.add("on");
+}
+function sGroups(){
+ const draw=()=>{$("md").innerHTML=`<h2 style="margin:0 0 4px;font-size:18px">جروبات واتساب</h2>
+ <p class="lg" style="margin:0 0 12px">واتساب مش بيسمح لأي برنامج ينشر في الجروبات أوتوماتيك (والطرق غير الرسمية بتعرّض رقمك للحظر). فالـ CRM بيجهزلك البوست وبتشاركه بنقرة لكل جروب.</p>
+ <div class="shl">${SOC.groups.map(g=>`<div class="shr ${g.active?"":"dn"}"><span><b>${esc(g.name)}</b>${g.link?`<small class="lg" style="display:block">${esc(g.link.replace("https://",""))}</small>`:""}</span><div><button type="button" data-ga="${g.id}">${g.active?"إيقاف":"تفعيل"}</button><button type="button" class="dgb" data-gx="${g.id}">حذف</button></div></div>`).join("")||'<div class="lg">مفيش جروبات لسه.</div>'}</div>
+ <h4 style="margin:16px 0 6px">ضيف جروب</h4><label class="cl" for="g_n">اسم الجروب</label><input id="g_n" maxlength="80" placeholder="مثال: طلاب الميكروبيولوجي 2026">
+ <label class="cl" for="g_l">رابط الدعوة (اختياري)</label><input id="g_l" dir="ltr" placeholder="https://chat.whatsapp.com/…">
+ <div class="row"><button type="button" class="pri" id="g_add">إضافة</button><button type="button" id="g_x">إغلاق</button></div>`;
+ $("g_x").onclick=()=>{close();render()};
+ $("g_add").onclick=async()=>{const name=$("g_n").value.trim(),link=$("g_l").value.trim().split("?")[0];if(!name){toast("اكتب اسم الجروب");return}if(link&&!/^https:\/\/chat\.whatsapp\.com\/[A-Za-z0-9]+$/.test(link)){toast("الرابط لازم يبدأ بـ https://chat.whatsapp.com/");return}const{error}=await SB.from("wa_groups").insert({name,link});if(error){toast("تعذر الإضافة");return}await reload()};
+ $("md").querySelectorAll("[data-ga]").forEach(b=>b.onclick=async()=>{const g=SOC.groups.find(x=>x.id===b.dataset.ga);await SB.from("wa_groups").update({active:!g.active}).eq("id",g.id);await reload()});
+ $("md").querySelectorAll("[data-gx]").forEach(b=>b.onclick=async()=>{if(!confirm("حذف الجروب من القائمة؟"))return;await SB.from("wa_groups").delete().eq("id",b.dataset.gx);await reload()});
+ };
+ const reload=async()=>{const{data}=await SB.from("wa_groups").select("*").order("name");SOC.groups=data||[];draw()};
+ draw();$("ov").classList.add("on");
+}
+function sConnect(){
+ const st=SOC.st||{},acc=st.accounts||[];
+ $("md").innerHTML=`<h2 style="margin:0 0 4px;font-size:18px">ربط حسابات السوشيال</h2>
+ <p class="lg" style="margin:0 0 10px">النشر بيتم عن طريق <b>Zernio</b> — خدمة واحدة بتربط فيسبوك وإنستجرام وتيك توك وX وسناب شات بمفتاح واحد. أول حسابين مجانًا، وبعدها 6 دولار للحساب في الشهر.</p>
+ <ol class="sst"><li>اعمل حساب على <a href="https://zernio.com" target="_blank" rel="noopener">zernio.com</a> (مجاني، من غير كارت).</li><li>من لوحة Zernio اربط صفحة فيسبوك، وحساب إنستجرام <b>Business أو Creator</b>، وتيك توك، وX، وسناب شات (لازم Public Profile).</li><li>من Settings ← API Keys اعمل مفتاح جديد والصقه هنا.</li></ol>
+ ${acc.length?`<div class="shl">${acc.map(a=>`<div class="shr"><span><b>${esc(snm(a.platform))}</b> <small class="lg">@${esc(a.username||a.name)}</small></span><span class="hc ${a.active?"ok":"idle"}">${a.active?"شغال":"محتاج إعادة ربط"}</span></div>`).join("")}</div>`:""}
+ ${st.admin?`<label class="cl" for="zk">مفتاح Zernio API</label><input id="zk" type="password" dir="ltr" autocomplete="off" placeholder="${st.connected?"المفتاح محفوظ — الصق مفتاح جديد لتغييره":"sk_…"}">`:'<div class="note">حفظ المفتاح لمدير النظام بس.</div>'}
+ <div class="row">${st.admin?'<button type="button" class="pri" id="zk_s">حفظ وتحقق</button>':""}<button type="button" id="zk_r">تحديث الحسابات</button><button type="button" id="zk_x">إغلاق</button></div>`;
+ $("zk_x").onclick=()=>{close();render()};
+ $("zk_r").onclick=async()=>{const r=await socCall({op:"status"});if(r.data)SOC.st=r.data;sConnect()};
+ const s=$("zk_s");if(s)s.onclick=async()=>{const k=$("zk").value.trim();if(!k){toast("الصق المفتاح");return}s.disabled=true;s.textContent="بتحقق…";const r=await socCall({op:"key",key:k});if(r.error){toast(r.error);s.disabled=false;s.textContent="حفظ وتحقق";return}SOC.st={...r.data,admin:true};toast("اتربط ✓ — "+(r.data.accounts||[]).length+" حساب");sConnect()};
+ $("ov").classList.add("on");
+}
+
 function render(){
  const f=filt();
  $("s1").textContent=C.length;$("s2").textContent=C.filter(c=>c.stage==="member"||c.stage==="renew").length;$("s3").textContent=C.filter(due).length;
- const v=$("view");if(ROLE==="none"){v.innerHTML='<div class="empty">ليس لديك صلاحية على بيانات العملاء. اطلب من المدير رفع مستوى مشاركتك.</div>';return}if(tab===5){stg(v);return}if(tab===0){dash(v);return}if(tab===3){acct(v);return}if(tab===4){camp(v);return}if(tab===6){inbox(v);return}if(tab===7){acts(v);return}if(tab===8){reports(v);return}
+ const v=$("view");if(ROLE==="none"){v.innerHTML='<div class="empty">ليس لديك صلاحية على بيانات العملاء. اطلب من المدير رفع مستوى مشاركتك.</div>';return}if(tab===5){stg(v);return}if(tab===0){dash(v);return}if(tab===3){acct(v);return}if(tab===4){camp(v);return}if(tab===6){inbox(v);return}if(tab===7){acts(v);return}if(tab===8){reports(v);return}if(tab===9){social(v);return}
  const fs=SF==="blocked"||SF==="idle"?f:f.filter(c=>(c.type||"student")==="student");
  if(PIPE!=="s"){v.innerHTML=bulkBar(f)+pipeTabs()+pipeBoard(f)}else if(cvGet()==="list"){v.innerHTML=bulkBar(fs)+pipeTabs()+pipeStrip(fs)+listView(fs)}else v.innerHTML=bulkBar(fs)+pipeTabs()+pipeStrip(fs).replace('class="pipe"','class="pipe pb"')+`<div class="board">`+ST.map(([k,n])=>{const l=fs.filter(c=>c.stage===k);if(k==="lead"||k==="interested")l.sort((a,b)=>score(b)-score(a));
    const lim=LIM[k]||40;return `<div class="col" data-s="${k}"><h3>${n}<i>${l.length}</i></h3>${l.slice(0,lim).map(card).join("")||'<div class="empty" style="padding:10px">فارغ</div>'}${l.length>lim?`<button class="mr" data-more="${k}">عرض المزيد (${l.length-lim})</button>`:""}</div>`}).join("")+`</div>`;
@@ -2165,7 +2433,7 @@ $("exp").onclick=async()=>{
  try{await d.save({filename:"biosyn-contacts.csv",data:new Blob(["\ufeff"+[H,...R].map(r=>r.map(x=>q(trx(x))).join(",")).join("\r\n")],{type:"text/csv"})})}catch(e){if(e.code!=="declined")alert("تعذر التصدير")}
 };
 $("expx").onclick=()=>dlXlsx("biosyn-contacts.xlsx",[{name:"العملاء",H:["الاسم","الجوال","البريد الإلكتروني","النوع","المرحلة","المصدر","الكورس","انتهاء الاشتراك","موعد المتابعة","التقييم","رشّحه","ملاحظات"],R:filt().map(c=>[c.name,c.phone,c.email,lbl(TY,c.type),lbl(ST,c.stage),c.src,c.course,c.exp,c.nxt,score(c)||"",c.refBy||"",(c.log||[]).map(l=>l.t+": "+l.x).join(" | ")])}]);
-[0,1,6,7,3,4,8,5].forEach(n=>{const b=$("t"+n);if(b)b.onclick=()=>goTab(n)});
+[0,1,6,7,3,4,9,8,5].forEach(n=>{const b=$("t"+n);if(b)b.onclick=()=>goTab(n)});
 document.querySelectorAll(".bar,.fl,.stats").forEach(e=>e.style.display="none");
 render();
 const SUPABASE_URL="https://vscfjvpccgkgojuktvjn.supabase.co",SUPABASE_ANON_KEY="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InZzY2ZqdnBjY2drZ29qdWt0dmpuIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTI5NjMzMzYsImV4cCI6MjEwODUzOTMzNn0.2WqewPFESw-aACGgs3AbacYJPhz-55zKeqyEEzlTlyM";
@@ -2217,7 +2485,7 @@ async function boot(){
  if(P.fin)db.collection("txns").onSnapshot(mk(0,x=>{T=x}),()=>{});
  if(P.users)loadUsers();
  if(P.inbox)startInbox();loadTasks();loadPM();
- try{const h=(location.hash.match(/^#t(\d)$/)||[])[1],n=parseInt(h!=null?h:sessionStorage.getItem("tab"),10);if([1,3,4,5,6,7,8].includes(n))goTab(n)}catch(e){}
+ try{const h=(location.hash.match(/^#t(\d)$/)||[])[1],n=parseInt(h!=null?h:sessionStorage.getItem("tab"),10);if([1,3,4,5,6,7,8,9].includes(n))goTab(n)}catch(e){}
 }
 function appCard(){
  const ios=/iphone|ipad|ipod/i.test(navigator.userAgent);

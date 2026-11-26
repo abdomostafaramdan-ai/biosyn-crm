@@ -134,18 +134,19 @@ Deno.serve(async (req) => {
     const found = await findContact(db, email, phone);
     if (found) {
       const d = found.data;
-      const nd = { ...d, pa, phone: d.phone || phone, ...(src && (!d.src || d.src === "الموقع") ? { src } : {}), ...(pa.ref && !d.refBy ? { refBy: pa.ref } : {}),
+      const nd = { ...d, pa, phone: d.phone || phone, ...(o.role === "instructor" && (d.type || "student") === "student" ? { type: "instructor", ps: d.ps || "apply" } : {}), ...(src && (!d.src || d.src === "الموقع") ? { src } : {}), ...(pa.ref && !d.refBy ? { refBy: pa.ref } : {}),
         ...(o.optout ? { okM: false } : {}) };
       const { error } = await db.from("contacts").update({ data: nd }).eq("id", found.id);
       if (error) return ok({ error: "contact: " + error.message }, 500);
       return ok({ ok: true, contact: found.id });
     }
     if (o.banned) return ok({ ok: true, skipped: "banned" });
+    const inst = o.role === "instructor";
     const id = newId("a");
     const { error } = await db.from("contacts").insert({ id, data: {
-      name: clip(o.name, 80) || email.split("@")[0], phone, wa: "", email, type: "student", stage: "lead", src: src || "الموقع",
-      course: "", okM: !o.optout, okW: false, pa, ...(pa.ref ? { refBy: pa.ref } : {}),
-      log: [{ t: pa.su || today, x: "أنشأ حسابًا على المنصة" + (src ? " · المصدر: " + src : "") }] } });
+      name: clip(o.name, 80) || email.split("@")[0], phone, wa: "", email, type: inst ? "instructor" : "student", stage: "lead", src: src || "الموقع",
+      course: "", okM: !o.optout, okW: false, pa, ...(pa.ref ? { refBy: pa.ref } : {}), ...(inst ? { ps: "apply" } : {}),
+      log: [{ t: pa.su || today, x: (inst ? "سجّل حساب محاضر على المنصة" : "أنشأ حسابًا على المنصة") + (src ? " · المصدر: " + src : "") }] } });
     if (error) return ok({ error: "contact: " + error.message }, 500);
     return ok({ ok: true, contact: id, created: true });
   }
