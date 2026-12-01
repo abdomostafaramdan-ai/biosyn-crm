@@ -521,7 +521,7 @@ body.aion .aib,body:has(.ov.on) .aib{display:none}
 <div class="ov" id="ov"><div class="md" id="md"></div></div>
 <div class="ov on lgv" id="lg"><div class="md" id="lgb"></div></div>
 <link rel="stylesheet" href="fin.css?v=20261201b"><script defer src="fin.js?v=20261201b"></script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
-<script defer src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<!-- xlsx (≈900KB) is loaded on demand by loadXLSX() when importing/exporting Excel -->
 <script>
 const ST=[["lead","عميل محتمل"],["interested","مهتم"],["member","مشترك"],["renew","تجديد قريب"],["lost","متوقف"]];
 const TY=[["student","طالب"],["instructor","محاضر"],["partner","جهة / شراكة"]];
@@ -718,9 +718,10 @@ function bindL(){const fa=fl(),f=fa.slice(0,TLIM);
  if($("al_more"))$("al_more").onclick=()=>{TLIM+=100;bindL()};
  $("al").querySelectorAll("[data-t]").forEach(e=>e.onclick=()=>openT(T.find(x=>x.id===e.dataset.t)));
 }
+let _xlsxP=null;function loadXLSX(){if(window.XLSX)return Promise.resolve(true);return _xlsxP||(_xlsxP=new Promise(r=>{const sc=document.createElement("script");sc.src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js";sc.onload=()=>r(!!window.XLSX);sc.onerror=()=>{_xlsxP=null;r(false)};document.head.appendChild(sc)}))}
 async function dlXlsx(file,sheets){
  const d=await window.claude.use("downloads").catch(()=>null);if(!d){alert("التصدير غير متاح هنا");return}
- if(typeof XLSX==="undefined"){alert("مكتبة Excel غير متاحة الآن. استخدم تصدير CSV.");return}
+ if(!(await loadXLSX())){alert("مكتبة Excel غير متاحة الآن. استخدم تصدير CSV.");return}
  try{const wb=XLSX.utils.book_new();
   sheets.forEach(sh=>{sh={...sh,name:tr(sh.name),H:sh.H.map(trx),R:sh.R.map(r=>r.map(trx))};const ws=XLSX.utils.aoa_to_sheet([sh.H,...sh.R]);ws["!cols"]=sh.H.map((h,i)=>({wch:Math.min(42,Math.max(String(h).length+2,...sh.R.slice(0,60).map(r=>String(r[i]==null?"":r[i]).length+2)))}));XLSX.utils.book_append_sheet(wb,ws,sh.name.slice(0,31))});
   wb.Workbook={Views:[{RTL:LANG!=="en"}]};
@@ -973,7 +974,7 @@ function autoMap(cols){const m={},u=new Set();
 async function readImport(f){
  const n=f.name.toLowerCase();let R;
  try{
-  if(/\.xlsx?$/.test(n)){if(typeof XLSX==="undefined"){alert("قراءة Excel غير متاحة الآن. احفظ الملف CSV وحاول مرة أخرى.");return}
+  if(/\.xlsx?$/.test(n)){if(!(await loadXLSX())){alert("قراءة Excel غير متاحة الآن. احفظ الملف CSV وحاول مرة أخرى.");return}
    const wb=XLSX.read(await f.arrayBuffer(),{type:"array",cellDates:true});R=XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]],{header:1,raw:true,defval:""})}
   else R=parseCsv(await f.text());
  }catch(e){alert("تعذر قراءة الملف");return}
@@ -1037,7 +1038,7 @@ const PDET={date:/date|تاريخ/i,amt:/amount|total|price|مبلغ|قيمة|س
 function pAuto(cols){const m={},u=new Set();Object.keys(PDET).forEach(k=>{const i=cols.findIndex((c,j)=>!u.has(j)&&PDET[k].test(String(c).trim()));m[k]=i;if(i>=0)u.add(i)});return m}
 async function readPay(f){
  const n=f.name.toLowerCase();let R;
- try{if(/\.xlsx?$/.test(n)){if(typeof XLSX==="undefined"){alert("قراءة Excel غير متاحة الآن. احفظ الملف CSV وحاول مرة أخرى.");return}
+ try{if(/\.xlsx?$/.test(n)){if(!(await loadXLSX())){alert("قراءة Excel غير متاحة الآن. احفظ الملف CSV وحاول مرة أخرى.");return}
    const wb=XLSX.read(await f.arrayBuffer(),{type:"array",cellDates:true});R=XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]],{header:1,raw:true,defval:""})}
   else R=parseCsv(await f.text())}catch(e){alert("تعذر قراءة الملف");return}
  R=R.filter(r=>r.some(x=>String(x).trim()));if(R.length<2){alert("الملف فارغ أو لا يحتوي على صفوف بيانات");return}
@@ -1171,6 +1172,7 @@ let IPE=null;window.addEventListener("beforeinstallprompt",e=>{e.preventDefault(
 const isApp=()=>{try{return matchMedia("(display-mode: standalone)").matches||navigator.standalone===true}catch(e){return false}};
 const OFFM="لا يوجد اتصال بالإنترنت. قد لا تُحفظ التغييرات";
 window.addEventListener("offline",()=>{const w=$("warn");if(w){w.style.display="block";w.textContent=OFFM}});window.addEventListener("online",()=>{const w=$("warn");if(w&&w.textContent===OFFM)w.style.display="none"});
+try{if("serviceWorker" in navigator)navigator.serviceWorker.addEventListener("message",e=>{if(!e.data||e.data.t!=="shell-updated"||document.getElementById("swupd"))return;const b=document.createElement("button");b.id="swupd";b.type="button";b.textContent=document.documentElement.lang==="en"?"A new version is ready — tap to refresh":"نسخة أحدث جاهزة — اضغط للتحديث";b.style.cssText="position:fixed;bottom:calc(16px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);z-index:9999;border:0;border-radius:999px;padding:10px 18px;background:#c6f84a;color:#010232;font:600 14px inherit;box-shadow:0 6px 24px rgba(0,0,0,.35);cursor:pointer";b.onclick=()=>location.reload();document.body.appendChild(b)})}catch(e){}
 let SWR=null;try{if("serviceWorker" in navigator&&location.protocol.startsWith("http"))navigator.serviceWorker.register("sw.js").then(r=>{SWR=r;const up=()=>{try{r.update()}catch(e){}};setInterval(up,30*60e3);document.addEventListener("visibilitychange",()=>{if(!document.hidden)up()})}).catch(()=>{});if(navigator.serviceWorker.controller){let rl=0;navigator.serviceWorker.addEventListener("controllerchange",()=>{if(rl++)return;const busy=document.querySelector(".ov.on:not(.lgv)");if(busy)sessionStorage.setItem("bsyn_upd","1");else location.reload()})}}catch(e){}
 function beep(){try{const a=new(window.AudioContext||window.webkitAudioContext)(),o=a.createOscillator(),g=a.createGain();o.frequency.value=880;g.gain.value=.08;o.connect(g);g.connect(a.destination);o.start();o.stop(a.currentTime+.18)}catch(e){}}
 function toast(msg,fn){let t=$("toast");if(!t){t=document.createElement("div");t.id="toast";t.style.cssText="position:fixed;bottom:16px;left:12px;right:12px;max-width:420px;margin:auto;background:var(--tx);color:var(--bg);padding:12px 14px;border-radius:12px;z-index:99;cursor:pointer;box-shadow:0 6px 24px #0004;font-size:14px";document.body.appendChild(t)}
