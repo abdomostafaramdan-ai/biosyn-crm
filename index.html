@@ -520,7 +520,7 @@ body.aion .aib,body:has(.ov.on) .aib{display:none}
 <div id="view"></div>
 <div class="ov" id="ov"><div class="md" id="md"></div></div>
 <div class="ov on lgv" id="lg"><div class="md" id="lgb"></div></div>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<link rel="stylesheet" href="fin.css?v=20261201a"><script defer src="fin.js?v=20261201a"></script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 <script>
 const ST=[["lead","عميل محتمل"],["interested","مهتم"],["member","مشترك"],["renew","تجديد قريب"],["lost","متوقف"]];
@@ -755,13 +755,40 @@ function platCostCard(l){
  return `<div class="card2"><h4>تكاليف التشغيل من المنصة<small class="lg">${inc?Math.round(tot/inc*100)+"% من الدخل":""}</small></h4>
  <div class="pcs"><div><small>حصة المحاضرين الفعلية</small><b>${fm(sum(act))}</b><em>${act.filter(t=>st(t)==="paid").length} مدفوعة · ${act.filter(t=>st(t)!=="paid").length} مستحقة</em></div><div><small>تقديري للشهر الجاري</small><b>${fm(sum(est))}</b><em>يتحدّث يوميًا حتى تقفيل الشهر</em></div></div>
  ${pc.sort((a,b)=>a.date<b.date?1:-1).slice(0,8).map(t=>`<div class="hb" data-tx="${esc(t.id)}" style="cursor:pointer"><div class="hl"><span>${esc(t.item||"")}<br><small class="lg">${esc(t.date)} · ${st(t)==="paid"?"مدفوعة":"مستحقة"}</small></span><b class="neg">${fm(t.amt)}</b></div></div>`).join("")}</div>`}
+/* ===== الحسابات: التحليل المالي (نفس صفحة الحسابات في لوحة المنصة + دفتر الـ CRM) ===== */
+let ACV=(()=>{try{return localStorage.getItem("acv")||"an"}catch(e){return "an"}})(),FNT=null;
+function acvBar(){return `<div class="acv" role="group" aria-label="عرض الحسابات"><button type="button" data-acv="an" aria-pressed="${ACV==="an"}">التحليل المالي</button><button type="button" data-acv="led" aria-pressed="${ACV==="led"}">دفتر العمليات</button></div>`}
+function bindAcv(v){v.querySelectorAll("[data-acv]").forEach(b=>b.onclick=()=>{ACV=b.dataset.acv;try{localStorage.setItem("acv",ACV)}catch(e){}v.innerHTML="";render()})}
+function fnMerge(d){const ym=t=>String(t.date||"").slice(0,7);
+ d.months.forEach(m=>{const L=T.filter(t=>ym(t)===m.m&&st(t)!=="refund");
+  const outs=L.filter(t=>t.kind==="out"&&!/^pe-(earn|est)/.test(t.id));
+  m.other=outs.reduce((s,t)=>s+(+t.amt||0),0);
+  m.expenses=outs.sort((a,b)=>(+b.amt||0)-(+a.amt||0)).map(t=>({id:t.id,cat:t.cat||"مصروف",v:+t.amt||0,note:t.item&&t.item!==t.cat?t.item:(t.note||""),rec:!!t.rec,lock:/^pe-/.test(t.id)?"مسجّل من صفحة الحسابات على المنصة":""}));
+  const ins=L.filter(t=>t.kind!=="out"&&!/^woo-/.test(t.id)&&st(t)==="paid"),x=ins.reduce((s,t)=>s+(+t.amt||0),0);
+  if(x){m.cash+=x;m.gross+=x;m.orders+=ins.length}
+  m.target=FNT&&FNT[m.m]||null});
+ return d}
+const FNA={note:"بيانات المنصة + دفتر الـ CRM (الدخل والمصروفات المسجلة هنا)",empty:"لسه ما وصلتش بيانات الحسابات من المنصة. بتتحدّث كل 10 دقائق.",
+ cats:null,
+ load:async()=>{const[r,t]=await Promise.all([SB.from("platform_metrics").select("data").eq("id",2).maybeSingle(),SB.from("app_settings").select("value").eq("key","fin_targets").maybeSingle()]);
+  if(r.error)throw r.error;FNT=(t&&t.data&&t.data.value)||{};const d=r.data&&r.data.data;return d?fnMerge(JSON.parse(JSON.stringify(d))):null},
+ addExpense:async(m,x)=>{const td=new Date(Date.now()+2*3600e3).toISOString().slice(0,10);await saveT({id:nid("t"),kind:"out",amt:x.v,date:td.slice(0,7)===m?td:m+"-01",cat:x.cat,method:"",item:x.note||x.cat,qty:1,status:"paid",note:x.note||"",...(x.rec?{rec:true}:{})},true,true)},
+ delExpense:async id=>{await delT(id)},
+ saveTarget:async(m,rev,subs)=>{const v=Object.assign({},FNT||{});v[m]={revenue:rev||null,subs:subs||null};const u=await SB.from("app_settings").upsert({key:"fin_targets",value:v,updated_at:new Date().toISOString()});if(u.error)throw u.error;FNT=v},
+ toast:t=>toast(t),err:e=>(e&&e.message)||"تعذر تنفيذ الطلب"};
+function acctAn(v){
+ if(v.querySelector("#fnhost"))return; // keep the page while the CRM re-renders in the background
+ v.innerHTML=acvBar()+'<div id="fnhost" class="fnhost"></div>';bindAcv(v);
+ const go=()=>{const h=$("fnhost");if(!h)return;if(!window.financeDashboard){h.innerHTML='<div class="empty">جارٍ التحميل…</div>';return setTimeout(go,300)}try{FNA.cats=OUT}catch(e){}window.financeDashboard(h,FNA)};go();
+}
 function acct(v){
+ if(ACV==="an"){acctAn(v);return}
  const l=T.filter(inP),inc=sum(INC(l)),ex=EXPS(l),net=inc-ex,mg=inc?Math.round(net/inc*100):0;
  const pl=T.filter(prevP),pinc=sum(INC(pl)),pex=EXPS(pl),pmg=pinc?Math.round((pinc-pex)/pinc*100):0;
  const pend=sum(l.filter(t=>isI(t)&&st(t)==="pending")),rf=sum(l.filter(t=>isI(t)&&st(t)==="refund")),ty=T.filter(t=>yr(t)===Y);
  let rows="";const ml=[];for(let i=1;i<=12;i++){const m=ty.filter(t=>mo(t)===i),a=sum(INC(m)),b=EXPS(m);ml.push([a,b]);rows+=`<tr${a||b?"":' style="color:var(--mu)"'}><td>${MN[i-1]}</td><td>${fm(a)}</td><td>${fm(b)}</td><td class="${cls(a-b)}">${fm(a-b)}</td></tr>`}
  const yi=sum(INC(ty)),ye=EXPS(ty);
- v.innerHTML=pbar(`<button class="pri" id="at">+ عملية</button><button id="ai">+ تقسيط</button><button id="ae">تصدير CSV</button><button id="aex">Excel</button><button id="ar_">تقرير للطباعة</button>`)+`<div class="kp">${kd("إجمالي الدخل",fm(inc),"pos",inc,pinc)+kd("مصاريف التشغيل",fm(ex),"neg",ex,pex,1)+(OPC(l)?kc("منها تشغيل الكورسات",fm(OPC(l)),"neg"):"")+kd("صافي الربح",fm(net),cls(net),net,pinc-pex)+kc("هامش الربح",mg+"%"+(pinc?` <span class="dl ${mg>pmg?"up":mg<pmg?"dn":""}">${mg-pmg>0?"+":""}${mg-pmg} نقطة</span>`:""))+kc("مستحقات معلّقة",fm(pend))+kc("مبالغ مستردة",fm(rf))}</div>
+ v.innerHTML=acvBar()+pbar(`<button class="pri" id="at">+ عملية</button><button id="ai">+ تقسيط</button><button id="ae">تصدير CSV</button><button id="aex">Excel</button><button id="ar_">تقرير للطباعة</button>`)+`<div class="kp">${kd("إجمالي الدخل",fm(inc),"pos",inc,pinc)+kd("مصاريف التشغيل",fm(ex),"neg",ex,pex,1)+(OPC(l)?kc("منها تشغيل الكورسات",fm(OPC(l)),"neg"):"")+kd("صافي الربح",fm(net),cls(net),net,pinc-pex)+kc("هامش الربح",mg+"%"+(pinc?` <span class="dl ${mg>pmg?"up":mg<pmg?"dn":""}">${mg-pmg>0?"+":""}${mg-pmg} نقطة</span>`:""))+kc("مستحقات معلّقة",fm(pend))+kc("مبالغ مستردة",fm(rf))}</div>
  <div class="ac"><div class="card2 w2 chart"><h4>الدخل والمصروفات ${Y}<small class="lg">صافي السنة ${fm(yi-ye)}</small></h4>${barsSvg(ml)}</div>
  <div class="card2"><h4>ملخص ${Y} شهر بشهر</h4><div class="tw2"><table><tr><th>الشهر</th><th>الدخل</th><th>المصروفات</th><th>الصافي</th></tr>${rows}<tr style="font-weight:700"><td>الإجمالي</td><td>${fm(yi)}</td><td>${fm(ye)}</td><td class="${cls(yi-ye)}">${fm(yi-ye)}</td></tr></table></div></div>
  <div class="card2"><h4>الدخل حسب النوع</h4><div class="tw2"><table>${grp(INC(l),t=>t.cat)}</table></div></div>
@@ -769,7 +796,7 @@ function acct(v){
  <div class="card2"><h4>الدخل حسب طريقة الدفع</h4><div class="tw2"><table>${grp(INC(l),t=>t.method)}</table></div></div>
  ${platCostCard(l)}${instCard()}${profCard(l)}
  <div class="card2 wf"><h4>العمليات</h4><div class="fx" style="padding:0 0 8px;max-width:none"><select id="ak"><option value="">دخل ومصروف</option><option value="in" ${AK==="in"?"selected":""}>دخل فقط</option><option value="out" ${AK==="out"?"selected":""}>مصروفات فقط</option></select><select id="amt"><option value="">كل طرق الدفع</option>${opts(MET,AMt)}</select><input id="aq" placeholder="بحث في العمليات" value="${esc(AQ)}" style="flex:1;min-width:180px"></div><div class="tw" id="al" style="padding:0"></div></div></div>`;
- bindP();bindL();bindInst(v);v.querySelectorAll("[data-tx]").forEach(e=>e.onclick=()=>openT(T.find(x=>x.id===e.dataset.tx)));$("ai").onclick=()=>instDialog(null);$("at").onclick=()=>openT(null);$("ae").onclick=expT;$("aex").onclick=expTx;$("ar_").onclick=openReport;
+ bindAcv(v);bindP();bindL();bindInst(v);v.querySelectorAll("[data-tx]").forEach(e=>e.onclick=()=>openT(T.find(x=>x.id===e.dataset.tx)));$("ai").onclick=()=>instDialog(null);$("at").onclick=()=>openT(null);$("ae").onclick=expT;$("aex").onclick=expTx;$("ar_").onclick=openReport;
  $("ak").onchange=e=>{AK=e.target.value;bindL()};$("amt").onchange=e=>{AMt=e.target.value;bindL()};$("aq").oninput=e=>{AQ=e.target.value;bindL()};
 }
 function openT(t){
@@ -1598,7 +1625,7 @@ addEventListener("keydown",e=>{if(e.altKey&&!e.ctrlKey&&!e.metaKey&&String(e.key
 
 /* ===== v4: نشاط المنصة، المؤشرات، التحكم في الاشتراك، المسارات، المساعد، قائمة المزيد ===== */
 let PMET=null,PIPE="s";
-async function loadPM(){try{if(!SB||!P.fin)return;const r=await SB.from("platform_metrics").select("data,updated_at").maybeSingle();PMET=r.data?r.data.data:null;if(tab===0||tab===8)render()}catch(e){}}
+async function loadPM(){try{if(!SB||!P.fin)return;const r=await SB.from("platform_metrics").select("data,updated_at").eq("id",1).maybeSingle();PMET=r.data?r.data.data:null;if(tab===0||tab===8)render()}catch(e){}}
 async function bErr(error){let m="تعذر تنفيذ الطلب";try{const j=await error.context.json();if(j&&j.error)m=j.error}catch(e){}return m}
 async function bridge(body){try{const{data,error}=await SB.functions.invoke("bridge",{body});if(error)return{error:await bErr(error)};return{data}}catch(e){return{error:"تعذر الاتصال بالخادم"}}}
 // ---------- صحة المشترك ونشاطه على المنصة ----------

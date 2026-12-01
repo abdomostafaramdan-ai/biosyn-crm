@@ -5,6 +5,7 @@
 //   - biosyn_event = "lead"          ← طلب تواصل أو تقديم محاضر من المنصة (بدون حد الطلبات العام)
 //   - biosyn_event = "expense"       ← تكلفة تشغيل من المنصة (حصة المحاضرين الفعلية أو التقديرية)
 //   - biosyn_event = "activity"      ← نشاط الطالب (دقائق المشاهدة، آخر دخول، الكورسات) ومصدره، والطلاب الجدد كعملاء محتملين
+//   - biosyn_event = "finance"       ← التحليل المالي الشهري (صفحة الحسابات)
 //   - biosyn_event = "metrics"       ← مؤشرات الاشتراكات (MRR، التسرب، التجديد، القيمة الدائمة)
 import { createClient } from "jsr:@supabase/supabase-js@2";
 
@@ -157,6 +158,15 @@ Deno.serve(async (req) => {
     if (!data || JSON.stringify(data).length > 20000) return ok({ error: "bad metrics" }, 400);
     const { error } = await db.from("platform_metrics").upsert({ id: 1, data, updated_at: new Date().toISOString() });
     if (error) return ok({ error: "metrics: " + error.message }, 500);
+    return ok({ ok: true });
+  }
+
+  // ---------- التحليل المالي (نفس بيانات صفحة الحسابات في لوحة المنصة) ----------
+  if (ev === "finance") {
+    const data = o.data && typeof o.data === "object" ? o.data : null;
+    if (!data || JSON.stringify(data).length > 150000) return ok({ error: "bad finance" }, 400);
+    const { error } = await db.from("platform_metrics").upsert({ id: 2, data, updated_at: new Date().toISOString() });
+    if (error) return ok({ error: "finance: " + error.message }, 500);
     return ok({ ok: true });
   }
 
