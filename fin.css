@@ -149,3 +149,4 @@
 .acv{display:inline-flex;gap:4px;padding:4px;border:1px solid var(--bd);border-radius:999px;background:var(--card);margin:0 0 14px}
 .acv button{border:0;background:none;border-radius:999px;padding:7px 16px;font:inherit;font-size:14px;color:var(--mu);cursor:pointer;width:auto;margin:0}
 .acv button[aria-pressed="true"]{background:var(--ac);color:#fff;font-weight:600}
+.fn-table th[scope=row],.fn-table thead th:first-child{position:sticky;inset-inline-start:0;background:var(--surface);z-index:1}

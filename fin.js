@@ -9,7 +9,7 @@
   const n0 = (v) => Math.round(N(v)).toLocaleString('en-US');
   const egp = (v) => n0(v) + ' ج';
   const k = (v) => { const a = Math.abs(N(v)); return (N(v) < 0 ? '−' : '') + (a >= 1e6 ? (a / 1e6).toFixed(1) + 'M' : a >= 1e4 ? Math.round(a / 1e3) + 'K' : a >= 1e3 ? (a / 1e3).toFixed(1) + 'K' : Math.round(a)); };
-  const pc = (v) => (v == null || !isFinite(v) ? '—' : (Math.abs(v) >= 10 ? Math.round(v) : v.toFixed(1)) + '%');
+  const pc = (v) => (v == null || !isFinite(v) || v === 0 ? '0%' : (Math.abs(v) >= 10 ? Math.round(v) : v.toFixed(1)) + '%');
   const ratio = (a, b) => (N(b) ? (N(a) / N(b)) * 100 : null);
   const grow = (c, p) => (N(p) ? ((N(c) - N(p)) / Math.abs(N(p))) * 100 : null);
   const MON = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'];
@@ -263,7 +263,7 @@
           <div class="fn-hero-main">
             <p class="fn-eyebrow">صافي الربح · ${mFull(f.m)}${f.cur ? ` (حتى يوم ${f.day})` : ''}</p>
             <div class="fn-big ${f.profit < 0 ? 'neg' : ''}">${f.profit < 0 ? '−' : ''}${egp(Math.abs(f.profit))}</div>
-            <p class="fn-sub">من ${egp(f.cash)} محصّلة · هامش ${pc(f.margin)} ${p && !f.cur ? gchip(grow(f.profit, p.profit)) : ''}</p>
+            <p class="fn-sub">من ${egp(f.cash)} محصّلة · هامش ${pc(f.margin)} ${p && !f.cur && N(p.profit) ? gchip(grow(f.profit, p.profit)) : ''}</p>
             <ul class="fn-facts">
               <li><b>${egp(f.earned)}</b><span>إيراد مكتسب فعليًا هذا الشهر</span></li>
               <li><b>${egp(data.deferred)}</b><span>محصّل مقدمًا لشهور جاية</span></li>
@@ -333,7 +333,7 @@
 
         <section class="bx-panel fn-panel">
           <div class="fn-ph"><h3>مقارنة الشهور</h3><small class="bx-muted">العمود الأخير: ${f.cur ? 'المحصّل والعمليات والاشتراكات مقارنة بنفس الفترة من الشهر السابق' : 'التغير عن الشهر السابق'}</small></div>
-          ${table(ms.slice(-6), f, p, { cmpCash, cmpOrders, cmpSubs })}
+          ${table(ms, f, p, { cmpCash, cmpOrders, cmpSubs })}
         </section>
 
         <div class="fn-grid">
@@ -383,7 +383,7 @@
           let g = null;
           if (p) { if (f.cur) g = sk ? grow(get(f), same[sk]) : null; else if (fmt !== pc) g = grow(get(f), get(p)); else if (get(f) != null && get(p) != null) g = get(f) - get(p); }
           const gtxt = g == null ? '<span class="bx-muted">—</span>' : fmt === pc && !f.cur ? `<span class="fn-g ${g >= 0 ? 'is-up' : 'is-down'}">${g >= 0 ? '+' : '−'}${Math.abs(g).toFixed(1)} نقطة</span>` : gchip(g, { invert: inv });
-          return `<tr class="${strong ? 'is-strong' : ''}"><th scope="row">${label}</th>${rows.map((m) => `<td class="${m.m === f.m ? 'is-sel' : ''}">${get(m) == null ? '—' : fmt(get(m))}</td>`).join('')}<td>${gtxt}</td></tr>`;
+          return `<tr class="${strong ? 'is-strong' : ''}"><th scope="row">${label}</th>${rows.map((m) => `<td class="${m.m === f.m ? 'is-sel' : ''}">${get(m) == null ? fmt(0) : fmt(get(m))}</td>`).join('')}<td>${gtxt}</td></tr>`;
         }).join('')}</tbody></table></div>`;
     }
 
